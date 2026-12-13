@@ -3,35 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daily art quiz for Bonnie</title>
-<meta name="claude:search" content="A seven-day art quiz that unlocks one round per day, starting easy and getting harder. Each round mixes famous paintings, art movements, periods and techniques, with zoom-in details, a guess-the-year slider, timeline ordering and matching pairs. Styled like a gallery with a red wall, gilt frames and museum labels, and a personal gallery that fills up as you play.">
+<title>Daily Quiz for Bonnie</title>
+<meta name="claude:search" content="A seven-day quiz for Bonnie with an art, a literature and a history round each day, starting easy and getting harder. Mixes multiple choice, zoom-in painting details, bonus points for dating paintings, guess-the-year sliders, timeline ordering and matching pairs, on a baby-pink background with a personal art gallery that fills up as you play.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---wall:light-dark(#7a1626,#3a0b14);--wall2:light-dark(#66111f,#2c080f);
+:root{color-scheme:light;
+--wall:#f9d3de;--wall2:#f4c1cf;
 --gold:#d9ae4c;--gold2:#8a6420;
---card:light-dark(#fbf5ec,#1f1416);--ink:light-dark(#22171a,#f3e9e2);--mut:light-dark(#6b5a5d,#bba9ac);
---line:light-dark(#e2d6c9,#3b2a2d);--ok:light-dark(#1f7a4a,#5cc98c);--bad:light-dark(#b3261e,#ff8a80);
---btn:light-dark(#fff,#2a1c1f);--cta:light-dark(#7a1626,#d9ae4c);--cta-ink:light-dark(#fff,#2a1a08)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+--card:#fffafb;--ink:#3b1a26;--mut:#7a5260;
+--line:#ecd3db;--ok:#1f7a4a;--bad:#b3261e;
+--btn:#fff;--cta:#b0305c;--cta-ink:#fff}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--wall);color:#fbf3ea;font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+body{background:var(--wall);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
 button{font:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .band{padding-inline:max(4vw,16px)}
 header{padding-block:22px 10px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;max-width:1240px;margin:auto}
 header h1{font-size:clamp(32px,5vw,48px)}
-header p{margin:4px 0 0;color:#f0d9c9}
-#days{display:flex;gap:8px;overflow-x:auto;padding-block:6px 14px;max-width:1240px;margin:auto}
-.day{flex:none;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid #ffffff40;background:#ffffff14;color:#fbf3ea;text-align:left;line-height:1.2}
-.day small{display:block;font-size:13px;color:#f0d9c9}
-.day[aria-current=true]{background:var(--gold);color:#2a1a08;border-color:var(--gold)}
-.day[aria-current=true] small{color:#4a3210}
+header p{margin:4px 0 0;color:var(--mut)}
+#days{display:flex;gap:8px;overflow-x:auto;padding-block:6px 10px;max-width:1240px;margin:auto}
+.day{flex:none;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid #3b1a2630;background:#ffffff80;color:var(--ink);text-align:left;line-height:1.2}
+.day small{display:block;font-size:13px;color:var(--mut)}
+.day[aria-current=true]{background:var(--cta);color:#fff;border-color:var(--cta)}
+.day[aria-current=true] small{color:#ffe3ec}
 .day:disabled{opacity:.55;cursor:default}
+#subs{display:flex;gap:10px;max-width:1240px;margin:auto;padding-block:0 10px}
+.sub{flex:1 1 0;min-height:56px;padding:10px 14px;border-radius:12px;border:2px solid #3b1a2622;background:#ffffffa0;color:var(--ink);text-align:left;font-weight:700;line-height:1.25}
+.sub small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.sub[aria-current=true]{background:var(--card);border-color:var(--cta);box-shadow:0 6px 16px #b0305c26}
+.bonus{margin-top:14px;padding:12px 14px;border-radius:10px;border:2px dashed var(--cta);background:color-mix(in srgb,var(--cta) 6%,var(--card))}
+.bonus>b{display:block;margin-bottom:10px;color:var(--cta)}
+.bon{margin:6px 0 0;font-weight:700;color:var(--gold2)}
 main{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;padding-block:10px 36px}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
 #stage{display:grid;place-items:center;min-height:300px}
@@ -42,7 +48,7 @@ main{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.
 .light{position:absolute;inset:auto 10% -26px;height:26px;background:radial-gradient(closest-side,#0006,transparent)}
 .lens{position:absolute;left:10px;top:10px;line-height:1.2;background:#000a;color:#fff;font-size:13px;padding:4px 8px;border-radius:6px}
 #stage svg{width:min(100%,520px);height:auto}
-.panel{background:var(--card);color:var(--ink);border-radius:14px;padding:clamp(18px,2.4vw,28px);box-shadow:0 14px 34px #0005}
+.panel{background:var(--card);color:var(--ink);border-radius:14px;padding:clamp(18px,2.4vw,28px);box-shadow:0 14px 34px #7a1f3f30}
 .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--mut);font-size:14px;margin-bottom:10px}
 .dots{display:flex;gap:5px;align-items:center}
 .dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
@@ -84,30 +90,30 @@ input[type=range]{width:100%;height:44px;accent-color:var(--cta)}
 #gal{background:var(--wall2);padding-block:30px 44px}
 #gal>div{max-width:1240px;margin:auto}
 #gal h2{font-size:clamp(28px,4vw,38px)}
-#gal>div>p{color:#f0d9c9;margin:6px 0 18px}
+#gal>div>p{color:var(--mut);margin:6px 0 18px}
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px;align-items:end}
 .wall figure{margin:0}
 .wall .frame{padding:7px;box-shadow:0 8px 18px #0006}
 .wall img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.wall figcaption{font-size:14px;line-height:1.3;margin-top:8px;color:#f6e6da}
-.wall figcaption span{display:block;color:#d8bcb0;font-size:13px}
-.empty{border:2px dashed #ffffff40;border-radius:8px;aspect-ratio:4/3;display:grid;place-items:center;color:#d8bcb0;font-size:14px;text-align:center;padding:8px}
-footer{background:var(--wall2);color:#d8bcb0;font-size:13px;padding-block:0 26px;text-align:center}
+.wall figcaption{font-size:14px;line-height:1.3;margin-top:8px;color:var(--ink)}
+.wall figcaption span{display:block;color:var(--mut);font-size:13px}
+.empty{border:2px dashed #3b1a2640;border-radius:8px;aspect-ratio:4/3;display:grid;place-items:center;color:var(--mut);font-size:14px;text-align:center;padding:8px}
+footer{background:var(--wall2);color:var(--mut);font-size:13px;padding-block:0 26px;text-align:center}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="band">
-  <div><h1>Daily art quiz for Bonnie</h1><p>A new gallery opens every day. Day 1 is a gentle warm-up.</p></div>
+  <div><h1>Daily Quiz for Bonnie</h1><p>Art, literature and history – one round of each, every day. Spot a painting and you can win a bonus point for dating it.</p></div>
 </header>
-<nav class="band"><div id="days" aria-label="Days"></div></nav>
+<nav class="band"><div id="days" aria-label="Days"></div><div id="subs" aria-label="Subjects"></div></nav>
 <main class="band">
   <div id="stage"></div>
-  <section class="panel" id="panel" aria-live="polite"><p>Loading the gallery…</p></section>
+  <section class="panel" id="panel" aria-live="polite"><p>Loading the quiz…</p></section>
 </main>
 <section id="gal" class="band"><div>
-  <h2>Your gallery</h2>
-  <p>Every painting you meet gets hung here.</p>
+  <h2>Your art gallery</h2>
+  <p>Every painting you meet in the art rounds gets hung here.</p>
   <div class="wall" id="wall"></div>
 </div></section>
 <footer class="band">Paintings are public-domain images via Wikimedia Commons.</footer>
@@ -155,15 +161,15 @@ const EXT={};
 const src=id=>'img/'+id+(EXT[id]||'.jpg');
 
 /* a = index of the right answer in o (options are shuffled on screen) */
-const DAYS=[
+const ART=[
 {n:'Warm-up',lvl:'Easy',qs:[
- {t:'mc',img:'mona',q:'Who painted this?',o:['Leonardo da Vinci','Vincent van Gogh','Andy Warhol','Claude Monet'],a:0,f:'She has no visible eyebrows – they may have faded or been lost to centuries of cleaning.'},
- {t:'mc',img:'starry',q:'What is this painting called?',o:['The Starry Night','Sunflowers','Water Lilies','Moonlight over the Sea'],a:0,f:'Van Gogh painted it from memory of the view from his window at the asylum in Saint-Rémy-de-Provence.'},
- {t:'mc',q:'In traditional painting, which three are the primary colours?',o:['Red, yellow and blue','Red, green and blue','Orange, green and purple','Black, white and grey'],a:0,f:'Red, green and blue are the primaries for light (screens). Painters mixing pigments start from red, yellow and blue.'},
- {t:'mc',img:'scream',zoom:[50,57,3.2],q:'Zoomed in! Which famous painting is this face from?',o:['The Scream','Mona Lisa','The Kiss','Girl with a Pearl Earring'],a:0,f:'Munch made several versions – two paintings, two pastels and a lithograph.'},
- {t:'tf',img:'wave',q:'True or false: The Great Wave is a woodblock print, not a painting.',a:0,f:'It is from Hokusai’s series Thirty-six Views of Mount Fuji – spot the little mountain in the distance.'},
- {t:'match',q:'Match each painting to its artist.',pairs:[['Mona Lisa','Leonardo da Vinci','mona'],['The Starry Night','Vincent van Gogh','starry'],['Girl with a Pearl Earring','Johannes Vermeer','pearl']],f:'Vermeer’s “girl” is a tronie – a study of a face, not a portrait of a known person.',hang:['pearl']},
- {t:'mc',q:'Which museum is home to the Mona Lisa?',o:['The Louvre','The Uffizi','The British Museum','The Prado'],a:0,f:'It sits behind bulletproof glass and draws millions of visitors a year.'}
+ {t:'mc',img:'mona',q:'What is the Mona Lisa painted on?',o:['A wooden panel','Canvas','A sheet of copper','A plaster wall'],a:0,f:'It is oil paint on a poplar-wood panel only about 77 × 53 cm – much smaller than most visitors expect. She also has no visible eyebrows.'},
+ {t:'mc',img:'starry',q:'Where was Van Gogh living when he painted this?',o:['An asylum in Saint-Rémy-de-Provence','His brother’s flat in Paris','A boarding house in London','The Yellow House in Arles'],a:0,f:'He painted the swirling sky from memory of the view from his window, adding the village himself. He thought it was a failure.'},
+ {t:'tf',img:'pearl',q:'True or false: this painting is a portrait of Vermeer’s daughter.',a:1,f:'Nobody knows who modelled for it. It is a “tronie” – a study of a face or character, not a portrait of a real sitter. Some experts think the “pearl” may really be polished tin or glass.'},
+ {t:'mc',img:'scream',zoom:[50,57,3.2],q:'Zoomed in! Who painted this famous face?',o:['Edvard Munch','Vincent van Gogh','Egon Schiele','Francis Bacon'],a:0,f:'The scene is a hill above Oslo. Munch made several versions – two paintings, two pastels and a lithograph.'},
+ {t:'mc',img:'wave',q:'Hokusai’s wave comes from a series of prints called Thirty-six Views of… what?',o:['Mount Fuji','Kyoto','The Moon','The Sea'],a:0,f:'Spot the little snow-capped mountain framed by the wave. It is a woodblock print, not a painting, and the series was so popular it grew to 46 prints.'},
+ {t:'match',q:'Match each artist to their home country.',pairs:[['Vincent van Gogh','The Netherlands'],['Edvard Munch','Norway'],['Katsushika Hokusai','Japan'],['Leonardo da Vinci','Italy']],f:'Van Gogh painted his most famous pictures in France, though – he moved there in 1886.'},
+ {t:'mc',q:'Leonardo’s other masterpiece, The Last Supper, is painted on a wall in which city?',o:['Milan','Florence','Rome','Venice'],a:0,f:'It is in the dining hall of the convent of Santa Maria delle Grazie. Leonardo tried a new technique on dry plaster, and the paint began flaking in his own lifetime.'}
 ]},
 {n:'Rebirth',lvl:'Easy',qs:[
  {t:'mc',q:'“Renaissance” comes from French. What does it mean?',o:['Rebirth','Golden age','New light','Great art'],a:0,f:'It describes the revival of classical Greek and Roman ideas in Europe from about the 14th to 16th centuries.'},
@@ -221,6 +227,142 @@ const DAYS=[
 ]}
 ];
 
+const LIT=[
+{n:'Warm-up',qs:[
+ {t:'mc',q:'In Romeo and Juliet, what is Juliet’s family name?',o:['Capulet','Montague','Lawrence','Mercutio'],a:0,f:'Romeo is a Montague. The play is set in Verona, and Shakespeare borrowed the story from a long poem by Arthur Brooke, published in 1562.'},
+ {t:'mc',q:'Which children’s author also wrote the screenplay for a James Bond film?',o:['Roald Dahl','Enid Blyton','C. S. Lewis','Beatrix Potter'],a:0,f:'Dahl wrote You Only Live Twice (1967). He also adapted Chitty Chitty Bang Bang for film – a children’s book by Ian Fleming, Bond’s creator.'},
+ {t:'mc',q:'Which author created the detective Sherlock Holmes?',o:['Arthur Conan Doyle','Agatha Christie','Charles Dickens','Edgar Allan Poe'],a:0,f:'Holmes first appeared in A Study in Scarlet in 1887. Conan Doyle was a doctor, and based Holmes partly on one of his old teachers, Dr Joseph Bell.'},
+ {t:'tf',q:'True or false: in Alice’s Adventures in Wonderland, Alice reaches Wonderland by falling down a rabbit hole.',a:0,f:'“Lewis Carroll” was the pen name of Charles Dodgson, a mathematician at Oxford. He first told the story to a girl called Alice Liddell on a boat trip in 1862.'},
+ {t:'match',q:'Match each book to its author.',pairs:[['Pride and Prejudice','Jane Austen'],['Oliver Twist','Charles Dickens'],['The Hobbit','J. R. R. Tolkien']],f:'Tolkien was a professor at Oxford. He is said to have scribbled the first line of The Hobbit on a blank page of an exam paper he was marking.'},
+ {t:'mc',q:'A traditional haiku has three lines. How many syllables are in each?',o:['5, 7 and 5','3, 5 and 3','7, 7 and 7','10, 10 and 10'],a:0,f:'Haiku come from Japan. The most famous haiku poet, Matsuo Bashō, wrote one about a frog jumping into an old pond.'},
+ {t:'mc',q:'In L. Frank Baum’s original 1900 book The Wonderful Wizard of Oz, what colour are Dorothy’s magic shoes?',o:['Silver','Ruby red','Gold','Emerald green'],a:0,f:'The 1939 film made them ruby to show off its new Technicolor. In the book the Scarecrow wants a brain, the Tin Woodman a heart and the Lion courage.'}
+]},
+{n:'Great classics',qs:[
+ {t:'mc',q:'Who wrote Pride and Prejudice?',o:['Jane Austen','Charlotte Brontë','George Eliot','Mary Shelley'],a:0,f:'It came out in 1813. Austen’s first draft was called First Impressions.'},
+ {t:'mc',q:'In Pride and Prejudice, what is Mr Darcy’s first name?',o:['Fitzwilliam','Charles','George','Edward'],a:0,f:'Charles is Mr Bingley and George is Mr Wickham. Edward Ferrars comes from another Austen novel, Sense and Sensibility.'},
+ {t:'mc',q:'Who wrote Frankenstein?',o:['Mary Shelley','Bram Stoker','Percy Bysshe Shelley','Lord Byron'],a:0,f:'She began it aged 18, during a ghost-story contest with Lord Byron and Percy Shelley at a villa by Lake Geneva in 1816.'},
+ {t:'tf',q:'True or false: in the novel, Frankenstein is the name of the monster.',a:1,f:'Victor Frankenstein is the young scientist. The creature he makes is never given a name.'},
+ {t:'mc',q:'Which Charles Dickens novel begins “It was the best of times, it was the worst of times”?',o:['A Tale of Two Cities','Great Expectations','Bleak House','Oliver Twist'],a:0,f:'The two cities are London and Paris, at the time of the French Revolution.'},
+ {t:'mc',q:'In A Christmas Carol, how many spirits does Marley’s ghost say will visit Scrooge?',o:['Three','Two','Five','Twelve'],a:0,f:'The Ghosts of Christmas Past, Present and Yet to Come. Dickens wrote the book in about six weeks in 1843.'},
+ {t:'slider',q:'Guess the year: when did William Shakespeare die?',min:1500,max:1700,a:1616,tol:15,f:'He died in April 1616, aged 52 – the same year as Miguel de Cervantes, the author of Don Quixote.'}
+]},
+{n:'Brontës and beyond',qs:[
+ {t:'mc',q:'Which Brontë sister wrote Wuthering Heights?',o:['Emily','Charlotte','Anne','Maria'],a:0,f:'It was Emily’s only novel, published in 1847 under the pen name Ellis Bell. She died the following year, aged 30.'},
+ {t:'match',q:'Match each character to their novel.',pairs:[['Mr Rochester','Jane Eyre'],['Heathcliff','Wuthering Heights'],['Miss Havisham','Great Expectations'],['Captain Ahab','Moby-Dick']],f:'Miss Havisham still wears her wedding dress years after being jilted, with every clock in the house stopped.'},
+ {t:'mc',q:'Which famous first line opens Moby-Dick?',o:['“Call me Ishmael.”','“It was a dark and stormy night.”','“Last night I dreamt I went to Manderley again.”','“Marley was dead: to begin with.”'],a:0,f:'Herman Melville’s 1851 novel sold poorly in his lifetime. It is now seen as one of the great American novels.'},
+ {t:'mc',q:'In Jane Eyre, who is secretly kept in the attic at Thornfield Hall?',o:['Mr Rochester’s first wife','Mr Rochester’s sister','A ghost','Jane’s cruel aunt'],a:0,f:'She is Bertha Mason. In 1966 Jean Rhys told her side of the story in the novel Wide Sargasso Sea.'},
+ {t:'tf',q:'True or false: the novelist George Eliot was a woman.',a:0,f:'Her real name was Mary Ann Evans. She used a man’s name so her books would be taken seriously. Her best-known novel is Middlemarch.'},
+ {t:'mc',q:'Who wrote the poem that begins “I wandered lonely as a cloud”?',o:['William Wordsworth','John Keats','Lord Byron','Percy Bysshe Shelley'],a:0,f:'He was inspired by daffodils that he and his sister Dorothy saw by Ullswater in the Lake District in 1802.'},
+ {t:'mc',q:'How many lines does a sonnet have?',o:['14','12','10','16'],a:0,f:'Shakespeare wrote 154 sonnets. The most famous begins “Shall I compare thee to a summer’s day?”'}
+]},
+{n:'Shakespeare',qs:[
+ {t:'mc',q:'“To be, or not to be: that is the question.” Who says it?',o:['Hamlet','Macbeth','King Lear','Othello'],a:0,f:'Hamlet is Shakespeare’s longest play. Its hero is a prince of Denmark.'},
+ {t:'mc',q:'How many witches meet Macbeth on the heath?',o:['Three','Two','Four','Seven'],a:0,f:'They are called the “weird sisters”, and they tell Macbeth he will be king.'},
+ {t:'match',q:'Match each famous line to its play.',pairs:[['“All the world’s a stage”','As You Like It'],['“Now is the winter of our discontent”','Richard III'],['“Friends, Romans, countrymen, lend me your ears”','Julius Caesar'],['“If music be the food of love, play on”','Twelfth Night']],f:'Richard III’s line goes on to say the winter has been “made glorious summer by this sun of York”.'},
+ {t:'mc',q:'Which London theatre did Shakespeare’s company build in 1599?',o:['The Globe','The Rose','The Swan','The Old Vic'],a:0,f:'It burned down in 1613 when a cannon fired during a play set the thatched roof alight. A reconstruction opened near the original site in 1997.'},
+ {t:'tf',q:'True or false: Shakespeare’s wife was called Anne Hathaway.',a:0,f:'They married in 1582, when he was 18 and she was 26. In his will he famously left her his “second-best bed”.'},
+ {t:'mc',q:'Which play has a fairy king called Oberon, and a weaver called Bottom who is given a donkey’s head?',o:['A Midsummer Night’s Dream','The Tempest','Twelfth Night','The Winter’s Tale'],a:0,f:'The mischievous fairy Puck does the transforming, on Oberon’s orders.'},
+ {t:'mc',q:'Which play includes the stage direction “Exit, pursued by a bear”?',o:['The Winter’s Tale','The Tempest','King Lear','As You Like It'],a:0,f:'It is often called the most famous stage direction in English. Nobody knows for sure whether the first bear was real or an actor in a costume.'}
+]},
+{n:'Modern classics',qs:[
+ {t:'mc',q:'In George Orwell’s Nineteen Eighty-Four, who is always watching?',o:['Big Brother','The Controller','The Wizard','Number One'],a:0,f:'“Big Brother is watching you.” Orwell wrote much of the book on the remote Scottish island of Jura, and it came out in 1949.'},
+ {t:'mc',q:'In Animal Farm, which animals end up in charge?',o:['The pigs','The horses','The dogs','The sheep'],a:0,f:'By the end, the rule has become “All animals are equal, but some animals are more equal than others.”'},
+ {t:'order',q:'Put these novels in order of publication, oldest first.',items:['Pride and Prejudice','Jane Eyre','Dracula','The Great Gatsby'],f:'1813, 1847, 1897 and 1925.'},
+ {t:'mc',q:'The Great Gatsby is set in which decade?',o:['The 1920s','The 1890s','The 1940s','The 1960s'],a:0,f:'F. Scott Fitzgerald helped give the era its nickname, the Jazz Age. Gatsby gazes across the water at a green light on Daisy’s dock.'},
+ {t:'tf',q:'True or false: Agatha Christie is the best-selling novelist of all time.',a:0,f:'Guinness World Records names her the best-selling fiction writer ever, with around two billion books sold.'},
+ {t:'mc',q:'Who wrote To Kill a Mockingbird?',o:['Harper Lee','Toni Morrison','John Steinbeck','Maya Angelou'],a:0,f:'It came out in 1960 and won the Pulitzer Prize. The story is told by a young girl, Scout Finch.'},
+ {t:'mc',q:'Which detective is Belgian and proud of his “little grey cells”?',o:['Hercule Poirot','Sherlock Holmes','Miss Marple','Inspector Morse'],a:0,f:'Poirot first appeared in Agatha Christie’s very first novel, The Mysterious Affair at Styles, in 1920.'}
+]},
+{n:'Poets and pen names',qs:[
+ {t:'match',q:'Match each pen name to the writer’s real name.',pairs:[['George Orwell','Eric Blair'],['Mark Twain','Samuel Clemens'],['Dr. Seuss','Theodor Geisel'],['Currer Bell','Charlotte Brontë']],f:'“Mark twain” was a riverboat call meaning two fathoms deep – safe water. Charlotte Brontë published Jane Eyre as Currer Bell.'},
+ {t:'mc',q:'Who wrote the poem “The Raven”?',o:['Edgar Allan Poe','Emily Dickinson','Walt Whitman','Robert Frost'],a:0,f:'“Quoth the Raven, ‘Nevermore.’” It made Poe famous when it appeared in 1845.'},
+ {t:'mc',q:'Which Romantic poet died in Rome in 1821, aged just 25?',o:['John Keats','Percy Bysshe Shelley','Lord Byron','William Blake'],a:0,f:'He asked for his gravestone to read “Here lies One Whose Name was writ in Water”.'},
+ {t:'mc',q:'In Homer’s Odyssey, how many years does Odysseus take to get home after the Trojan War?',o:['Ten','Three','Twenty','One'],a:0,f:'The war itself lasted ten years too, so he is away for twenty years in all. When he finally gets home, his old dog Argos still recognises him.'},
+ {t:'tf',q:'True or false: Emily Dickinson published hundreds of poems during her lifetime.',a:1,f:'Only about ten were published while she was alive. After her death her sister Lavinia found nearly 1,800 poems in her room.'},
+ {t:'mc',q:'Which novel begins “Happy families are all alike; every unhappy family is unhappy in its own way”?',o:['Anna Karenina','War and Peace','Crime and Punishment','Madame Bovary'],a:0,f:'Leo Tolstoy published it in instalments in the 1870s, a few years after War and Peace.'},
+ {t:'slider',q:'Guess the year: when was the first part of Don Quixote published?',min:1400,max:1800,a:1605,tol:25,f:'Miguel de Cervantes published part one in 1605 and part two in 1615. It is often called the first modern novel.'}
+]},
+{n:'Expert library',qs:[
+ {t:'mc',q:'Who wrote The Canterbury Tales?',o:['Geoffrey Chaucer','William Langland','Thomas Malory','John Milton'],a:0,f:'A group of pilgrims tell stories on the way to the shrine of Thomas Becket in Canterbury. Chaucer died before finishing – he completed 24 tales.'},
+ {t:'mc',q:'Which poet dictated the epic Paradise Lost after going blind?',o:['John Milton','John Donne','Alexander Pope','Edmund Spenser'],a:0,f:'It was first published in 1667 and tells the story of Adam, Eve and the fall of Satan.'},
+ {t:'match',q:'Match each writer to their home country.',pairs:[['Leo Tolstoy','Russia'],['Gabriel García Márquez','Colombia'],['Chinua Achebe','Nigeria'],['Haruki Murakami','Japan']],f:'Achebe’s Things Fall Apart (1958) is one of the most widely read African novels ever written.'},
+ {t:'mc',q:'What is the name of Captain Ahab’s ship in Moby-Dick?',o:['The Pequod','The Hispaniola','The Nautilus','The Bounty'],a:0,f:'The Hispaniola sails in Treasure Island, the Nautilus is Captain Nemo’s submarine, and the Bounty was a real ship famous for a mutiny.'},
+ {t:'mc',q:'James Joyce’s Ulysses takes place on one day in Dublin, 16 June 1904. What do fans call that day?',o:['Bloomsday','Joyce Day','Dublin Day','Ulysses Night'],a:0,f:'It is named after the book’s hero, Leopold Bloom. Every year fans in Dublin dress up and retrace his steps.'},
+ {t:'tf',q:'True or false: Dante called his poem the Divine Comedy because it is full of jokes.',a:1,f:'Dante just called it the Comedy – “Divine” was added later. A comedy then meant a story with a happy ending, and his travels from Hell through Purgatory to Paradise.'},
+ {t:'order',q:'Put these writers in order of birth, oldest first.',items:['Geoffrey Chaucer','William Shakespeare','Jane Austen','Virginia Woolf'],f:'Born around 1343, then 1564, 1775 and 1882.'}
+]}
+];
+
+const HIST=[
+{n:'Warm-up',qs:[
+ {t:'mc',q:'What was the name of the Apollo 11 lunar module that landed on the Moon?',o:['Eagle','Columbia','Falcon','Odyssey'],a:0,f:'Neil Armstrong radioed “The Eagle has landed” on 20 July 1969. Columbia was the command module, which stayed in orbit with Michael Collins aboard.'},
+ {t:'mc',q:'Which ancient civilisation built the pyramids at Giza?',o:['The ancient Egyptians','The Romans','The ancient Greeks','The Aztecs'],a:0,f:'The Great Pyramid was built about 4,500 years ago, and was the tallest building in the world for over 3,800 years.'},
+ {t:'tf',q:'True or false: the Titanic sank on its very first voyage.',a:0,f:'It hit an iceberg in April 1912 while sailing from Southampton to New York.'},
+ {t:'mc',q:'Which of Henry VIII’s six wives was the mother of his son, Edward VI?',o:['Jane Seymour','Catherine of Aragon','Anne Boleyn','Catherine Parr'],a:0,f:'Jane died days after giving birth in 1537, and Henry chose to be buried beside her. A rhyme helps with the wives: “Divorced, beheaded, died; divorced, beheaded, survived.”'},
+ {t:'match',q:'Match each famous landmark to its country.',pairs:[['The Great Wall','China'],['The Colosseum','Italy'],['Machu Picchu','Peru'],['The Taj Mahal','India']],f:'The Taj Mahal was built by the emperor Shah Jahan as a tomb for his wife, Mumtaz Mahal.'},
+ {t:'mc',q:'On what date was D-Day, when Allied troops landed on the beaches of Normandy?',o:['6 June 1944','8 May 1945','1 September 1939','11 November 1918'],a:0,f:'More than 150,000 troops landed on five beaches on the first day. 8 May 1945 was VE Day, when the war in Europe ended.'},
+ {t:'mc',q:'What did the Romans call London?',o:['Londinium','Londonia','Aquae Sulis','Eboracum'],a:0,f:'The Romans founded it around AD 47. Aquae Sulis was their name for Bath, and Eboracum was York.'}
+]},
+{n:'Kings and queens',qs:[
+ {t:'mc',q:'Who is the longest-reigning monarch in British history?',o:['Elizabeth II','Victoria','George III','Henry VIII'],a:0,f:'Elizabeth II reigned for 70 years, from 1952 to 2022. Victoria, in second place, reigned for 63.'},
+ {t:'mc',q:'In 1066, William the Conqueror defeated King Harold at which battle?',o:['The Battle of Hastings','The Battle of Agincourt','The Battle of Bosworth','The Battle of Waterloo'],a:0,f:'The story is told in the Bayeux Tapestry – about 70 metres long and, despite its name, actually an embroidery.'},
+ {t:'tf',q:'True or false: Anne Boleyn was the mother of Elizabeth I.',a:0,f:'Anne was executed in 1536, when Elizabeth was only two years old.'},
+ {t:'order',q:'Put these events in order, oldest first.',items:['Battle of Hastings','Magna Carta','The Spanish Armada','The Great Fire of London'],f:'1066, 1215, 1588 and 1666.'},
+ {t:'mc',q:'Where did the Great Fire of London start in 1666?',o:['A bakery on Pudding Lane','Westminster Abbey','The Tower of London','A theatre by the Thames'],a:0,f:'The Monument to the fire is 202 feet tall – and stands 202 feet from where the bakery was.'},
+ {t:'mc',q:'Which king agreed to Magna Carta in 1215?',o:['King John','Richard the Lionheart','Henry II','Edward I'],a:0,f:'His barons made him seal it at Runnymede, beside the Thames. It said that even the king had to obey the law.'},
+ {t:'slider',q:'Guess the year: when did Elizabeth I become queen?',min:1400,max:1700,a:1558,tol:15,f:'She reigned for 44 years, until 1603, and was the last of the Tudors.'}
+]},
+{n:'Ancient worlds',qs:[
+ {t:'mc',q:'Who was the first Roman emperor?',o:['Augustus','Julius Caesar','Nero','Caligula'],a:0,f:'Julius Caesar ruled as dictator but never as emperor. His adopted heir Augustus became the first emperor in 27 BC.'},
+ {t:'mc',q:'Which town was buried when Mount Vesuvius erupted in AD 79?',o:['Pompeii','Athens','Carthage','Troy'],a:0,f:'The ash preserved the town so well that archaeologists have found loaves of bread still in the ovens.'},
+ {t:'match',q:'Match each god to the people who worshipped them.',pairs:[['Zeus','Ancient Greeks'],['Jupiter','Romans'],['Ra','Ancient Egyptians'],['Odin','Vikings']],f:'Zeus and Jupiter are really the same king of the gods – the Romans borrowed a lot from Greek religion.'},
+ {t:'tf',q:'True or false: Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.',a:0,f:'The Great Pyramid was built around 2560 BC. Cleopatra died in 30 BC – about 2,500 years later, and about 2,000 years before the Moon landing.'},
+ {t:'mc',q:'What did the Rosetta Stone help people do?',o:['Read Egyptian hieroglyphs','Find a pharaoh’s tomb','Navigate the Nile','Understand Roman law'],a:0,f:'It carries the same text in three scripts, including ancient Greek. Jean-François Champollion cracked the hieroglyphs in 1822.'},
+ {t:'mc',q:'Hadrian’s Wall runs across which country?',o:['England','Scotland','Wales','Ireland'],a:0,f:'People often think it marks the border with Scotland, but it lies entirely in England. It runs about 73 miles, coast to coast.'},
+ {t:'mc',q:'Which Greek city-state was famous for its tough warrior training?',o:['Sparta','Athens','Corinth','Thebes'],a:0,f:'At Thermopylae in 480 BC, King Leonidas and his 300 Spartans helped hold off a huge Persian army.'}
+]},
+{n:'Revolutions',qs:[
+ {t:'mc',q:'In which year did the French Revolution begin with the storming of the Bastille?',o:['1789','1776','1815','1848'],a:0,f:'14 July is now France’s national day. The Bastille prison held only seven prisoners when it was stormed.'},
+ {t:'mc',q:'Who was the first President of the United States?',o:['George Washington','Thomas Jefferson','Abraham Lincoln','John Adams'],a:0,f:'He took office in 1789 – the same year the French Revolution began.'},
+ {t:'tf',q:'True or false: there is good evidence that Marie Antoinette said “Let them eat cake.”',a:1,f:'There is no record of her saying it. A similar line appears in Rousseau’s Confessions, written when she was still a child in Austria.'},
+ {t:'mc',q:'In which country did the Industrial Revolution begin?',o:['Britain','Germany','The United States','France'],a:0,f:'It got going in the mid-1700s, with steam engines, coal mines and cotton mills.'},
+ {t:'match',q:'Match each inventor to their invention.',pairs:[['Alexander Graham Bell','The telephone'],['The Wright brothers','The first powered aeroplane flight'],['Tim Berners-Lee','The World Wide Web'],['James Watt','An improved steam engine']],f:'Tim Berners-Lee invented the World Wide Web in 1989 while working at CERN in Switzerland.'},
+ {t:'mc',q:'Who was Emmeline Pankhurst?',o:['A leader of the suffragettes','The first female prime minister','A nurse in the Crimean War','A famous novelist'],a:0,f:'She founded the Women’s Social and Political Union in 1903. Women in Britain won the vote on equal terms with men in 1928, just weeks after she died.'},
+ {t:'order',q:'Put these events in order, oldest first.',items:['American Declaration of Independence','Storming of the Bastille','Battle of Waterloo','Slavery abolished in the British Empire'],f:'1776, 1789, 1815 and 1833.'}
+]},
+{n:'The twentieth century',qs:[
+ {t:'mc',q:'The assassination of which man sparked the First World War?',o:['Archduke Franz Ferdinand','Tsar Nicholas II','Kaiser Wilhelm II','Otto von Bismarck'],a:0,f:'He was shot in Sarajevo on 28 June 1914. The war began a month later.'},
+ {t:'mc',q:'Which city was split in two by a wall during the Cold War?',o:['Berlin','Vienna','Moscow','Prague'],a:0,f:'The wall went up almost overnight in August 1961, cutting families and friends off from each other.'},
+ {t:'tf',q:'True or false: Winston Churchill won the Nobel Prize in Literature.',a:0,f:'He won it in 1953, for his history writing and his speeches.'},
+ {t:'mc',q:'Who was the first woman to win a Nobel Prize?',o:['Marie Curie','Florence Nightingale','Rosalind Franklin','Ada Lovelace'],a:0,f:'She won for physics in 1903 and chemistry in 1911 – still the only person to win in two different sciences.'},
+ {t:'mc',q:'Who was the first woman in space?',o:['Valentina Tereshkova','Sally Ride','Amelia Earhart','Helen Sharman'],a:0,f:'She flew in 1963 aboard Vostok 6 and orbited the Earth 48 times. Sally Ride became the first American woman in space 20 years later.'},
+ {t:'mc',q:'How many years did Nelson Mandela spend in prison?',o:['27','10','5','40'],a:0,f:'He was released in 1990, and four years later became South Africa’s first Black president.'},
+ {t:'slider',q:'Guess the year: when did the Berlin Wall fall?',min:1950,max:2010,a:1989,tol:3,f:'Crowds began knocking it down on 9 November 1989. Germany was reunited less than a year later.'}
+]},
+{n:'Explorers and empires',qs:[
+ {t:'mc',q:'Christopher Columbus sailed across the Atlantic in 1492 for which country?',o:['Spain','Portugal','England','The Netherlands'],a:0,f:'He came from Genoa in Italy, but Queen Isabella and King Ferdinand of Spain paid for the voyage. He believed he had reached Asia.'},
+ {t:'mc',q:'Whose expedition was the first to sail all the way around the world?',o:['Ferdinand Magellan’s','Francis Drake’s','Vasco da Gama’s','James Cook’s'],a:0,f:'Magellan himself was killed in the Philippines in 1521. Juan Sebastián Elcano brought the last ship home in 1522 with just 18 men.'},
+ {t:'match',q:'Match each empire to its capital city.',pairs:[['Aztec','Tenochtitlan'],['Inca','Cusco'],['Byzantine','Constantinople'],['Mongol','Karakorum']],f:'Tenochtitlan was built on an island in a lake. Mexico City stands on the same spot today.'},
+ {t:'tf',q:'True or false: Vikings wore horned helmets into battle.',a:1,f:'There is no evidence they did. The idea took off with costumes made for Wagner’s operas in 1876.'},
+ {t:'mc',q:'Who led the first expedition to reach the South Pole?',o:['Roald Amundsen','Robert Falcon Scott','Ernest Shackleton','Edmund Hillary'],a:0,f:'Amundsen’s Norwegian team got there on 14 December 1911. Scott’s British team arrived 34 days later.'},
+ {t:'mc',q:'Genghis Khan founded which empire?',o:['The Mongol Empire','The Ottoman Empire','The Persian Empire','The Mughal Empire'],a:0,f:'At its height it was the largest joined-up land empire in history, stretching from China to eastern Europe.'},
+ {t:'mc',q:'Which plague swept across Europe in the 1340s, killing perhaps a third of its people?',o:['The Black Death','The Great Plague','Spanish flu','The Plague of Athens'],a:0,f:'It arrived in 1347 and spread along trade routes. The Great Plague of London came much later, in 1665.'}
+]},
+{n:'Expert archive',qs:[
+ {t:'mc',q:'Who was the last Tsar of Russia?',o:['Nicholas II','Peter the Great','Alexander III','Ivan the Terrible'],a:0,f:'He gave up the throne in 1917, during the Russian Revolution. He and his family were killed the following year.'},
+ {t:'mc',q:'The shortest war in history lasted less than an hour. Britain fought it in 1896 against…',o:['Zanzibar','Iceland','Portugal','Siam'],a:0,f:'The Anglo-Zanzibar War lasted somewhere between 38 and 45 minutes.'},
+ {t:'order',q:'Put these events in order, oldest first.',items:['Founding of Rome (by legend)','Fall of the Western Roman Empire','Fall of Constantinople','Columbus reaches the Americas'],f:'753 BC, AD 476, 1453 and 1492.'},
+ {t:'mc',q:'Who was known as the “Nine Days’ Queen”?',o:['Lady Jane Grey','Mary I','Matilda','Mary, Queen of Scots'],a:0,f:'She was proclaimed queen in 1553 but pushed aside by Mary I, and executed the next year aged about 17.'},
+ {t:'tf',q:'True or false: Napoleon was unusually short.',a:1,f:'He was about 5 feet 7 inches – average or a little above for a Frenchman of his day. British cartoons, and confusion between French and English inches, created the myth.'},
+ {t:'match',q:'Match each famous line to the person who said it.',pairs:[['“I have a dream”','Martin Luther King Jr.'],['“We shall fight on the beaches”','Winston Churchill'],['“The only thing we have to fear is fear itself”','Franklin D. Roosevelt'],['“Ich bin ein Berliner”','John F. Kennedy']],f:'King gave his “I have a dream” speech in 1963, in front of the Lincoln Memorial in Washington.'},
+ {t:'slider',q:'Final question: in roughly what year did Gutenberg print his famous Bible?',min:1300,max:1700,a:1455,tol:20,f:'Johannes Gutenberg printed it in Mainz, Germany, around 1455. About 180 copies were made, and 49 are known to survive.'}
+]}
+];
+
+const SUBJ={art:{name:'Art',days:ART},lit:{name:'Literature',days:LIT},hist:{name:'History',days:HIST}};
+const ORDER=['art','lit','hist'];
+const LVL=['Easy','Easy','Getting going','Medium','Medium','Hard','Hardest'];
+
 const KEY='artquiz.v1';
 const pad=n=>String(n).padStart(2,'0');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
@@ -234,45 +376,83 @@ let S, canSave=true, Q={};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canSave=false}};
 const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');localStorage.setItem(KEY+'.t','1');return s}catch(e){canSave=false;return null}};
 
+const D=(s,n)=>SUBJ[s].days[n];
+const cur=()=>D(S.sub,S.day);
 const open=n=>!canSave||location.hash==='#preview'||gap(S.start,today())>=n;
-const done=n=>S.res[n]&&S.res[n].length===DAYS[n].qs.length;
-const score=n=>(S.res[n]||[]).filter(Boolean).length;
+const done=(s,n)=>{const r=S.res[s][n];return !!r&&r.length===D(s,n).qs.length};
+const score=(s,n)=>(S.res[s][n]||[]).filter(Boolean).length;
+const doneCount=n=>ORDER.filter(s=>done(s,n)).length;
+const yr=id=>+P[id][2].match(/\d{4}/)[0];
+const hasBonus=q=>!!q.img&&q.t!=='slider'&&!q.q.includes(String(yr(q.img)));
+const bonus=d=>(S.bonus[d]||[]).filter(Boolean).length;
+const bonusMax=d=>ART[d].qs.filter(hasBonus).length;
+function bonusHtml(q){
+  const opts=[q.img];
+  for(const o of shuffle(Object.keys(P)))if(opts.length<4&&opts.every(x=>Math.abs(yr(x)-yr(o))>=30))opts.push(o);
+  return `<div class="bonus"><b>★ Bonus point: when was it painted?</b><div class="opts tf">${shuffle(opts).map(o=>`<button class="opt" data-b="${o}">${esc(P[o][2])}</button>`).join('')}</div></div>`;
+}
 
 function days(){
-  $('days').innerHTML=DAYS.map((d,i)=>{
-    const o=open(i),st=done(i)?score(i)+'/'+d.qs.length:o?d.lvl:'Opens '+opensOn(i);
-    return `<button class="day" id="day${i}" data-d="${i}" ${o?'':'disabled'} aria-current="${S.day===i}">Day ${i+1}<small>${esc(st)}</small></button>`}).join('');
+  $('days').innerHTML=LVL.map((lvl,i)=>{
+    const o=open(i),k=doneCount(i),st=!o?'Opens '+opensOn(i):k===3?'All done ✓':k?k+' of 3 done':lvl;
+    return `<button class="day" data-d="${i}" ${o?'':'disabled'} aria-current="${S.day===i}">Day ${i+1}<small>${esc(st)}</small></button>`}).join('');
+  const d=S.day;
+  $('subs').innerHTML=ORDER.map(s=>{
+    const r=S.res[s][d]||[],n=D(s,d).qs.length;
+    const st=done(s,d)?'✓ '+score(s,d)+'/'+n+(s==='art'&&bonus(d)?' +'+bonus(d)+'★':''):r.length?r.length+' of '+n+' answered':D(s,d).n;
+    return `<button class="sub" data-d="${d}" data-s="${s}" aria-current="${S.sub===s}">${SUBJ[s].name}<small>${esc(st)}</small></button>`}).join('');
 }
 function opensOn(i){const d=ymd(S.start);d.setDate(d.getDate()+i);const g=gap(today(),d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()));return g===1?'tomorrow':d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}
 
 const art=q=>[q.img,...(q.hang||[]),...(q.items||[]).map(x=>Array.isArray(x)&&x[1]),...(q.pairs||[]).map(x=>x[2])].filter(x=>x&&P[x]);
-function hung(){const s=new Set(S.seen.filter(x=>P[x]));S.res.forEach((r,d)=>(r||[]).forEach((_,i)=>{const q=DAYS[d]&&DAYS[d].qs[i];if(q)art(q).forEach(x=>s.add(x))}));return s}
+function hung(){const s=new Set(S.seen.filter(x=>P[x]));S.res.art.forEach((r,d)=>(r||[]).forEach((_,i)=>{const q=ART[d]&&ART[d].qs[i];if(q)art(q).forEach(x=>s.add(x))}));return s}
 function wall(){
   const h=hung(),all=Object.keys(P),left=all.length-h.size;
   $('wall').innerHTML=[...h].map(id=>`<figure><div class="frame"><img src="${src(id)}" alt="${esc(P[id][0])}" loading="lazy"></div><figcaption>${esc(P[id][0])}<span>${esc(P[id][1])}, ${esc(P[id][2])}</span></figcaption></figure>`).join('')
    +(left?`<div class="empty">${left} more painting${left>1?'s':''} still to discover</div>`:'');
 }
 
-const palette=`<svg viewBox="0 0 520 380" role="img" aria-label="A painter's palette and brush">
-<ellipse cx="260" cy="350" rx="190" ry="16" fill="#0004"/>
+const ILLUS={
+art:`<svg viewBox="0 0 520 380" role="img" aria-label="A painter's palette and brush">
+<ellipse cx="260" cy="350" rx="190" ry="16" fill="#0002"/>
 <path d="M110 200c0-95 85-160 190-160s170 55 170 125c0 50-40 70-80 62-35-7-55 10-45 40 12 38-20 70-75 70-100 0-160-55-160-137z" fill="#c8955a"/>
 <ellipse cx="205" cy="230" rx="26" ry="20" fill="var(--wall)"/>
 <circle cx="190" cy="120" r="26" fill="#d62828"/><circle cx="262" cy="92" r="24" fill="#f4c20d"/><circle cx="335" cy="100" r="25" fill="#1d4fb8"/>
 <circle cx="392" cy="145" r="20" fill="#f5f0e6"/><circle cx="160" cy="175" r="18" fill="#2a7a4a"/><circle cx="312" cy="170" r="15" fill="#e07a1f"/>
 <path d="M300 300l170-210" stroke="#5a3a1c" stroke-width="12" stroke-linecap="round"/><path d="M462 100l22-28" stroke="#b9b9c0" stroke-width="14"/><path d="M478 78l14-22c4-8 14-4 10 4l-12 24z" fill="#1d4fb8"/>
-</svg>`;
+</svg>`,
+lit:`<svg viewBox="0 0 520 380" role="img" aria-label="A stack of books">
+<ellipse cx="260" cy="345" rx="200" ry="16" fill="#0002"/>
+<rect x="95" y="268" width="330" height="64" rx="6" fill="#6b3a86"/><rect x="411" y="276" width="10" height="48" fill="#f7ecd9"/><rect x="130" y="268" width="14" height="64" fill="#d9ae4c"/><rect x="370" y="268" width="14" height="64" fill="#d9ae4c"/>
+<rect x="125" y="206" width="285" height="62" rx="6" fill="#2f6f8f"/><rect x="396" y="214" width="10" height="46" fill="#f7ecd9"/><rect x="200" y="226" width="130" height="22" rx="3" fill="#f7ecd9"/>
+<rect x="105" y="148" width="300" height="58" rx="6" fill="#b0305c"/><rect x="391" y="156" width="10" height="42" fill="#f7ecd9"/><rect x="140" y="148" width="12" height="58" fill="#d9ae4c"/><rect x="160" y="148" width="5" height="58" fill="#d9ae4c"/>
+<path d="M330 148v70l14-12 14 12v-70z" fill="#d9ae4c"/>
+<path d="M175 140c10-40 40-62 70-62 4 0 4 6 0 8-26 8-48 28-56 56z" fill="#2a7a4a"/><circle cx="250" cy="80" r="7" fill="#c8955a"/>
+</svg>`,
+hist:`<svg viewBox="0 0 520 380" role="img" aria-label="An hourglass and an old scroll">
+<ellipse cx="260" cy="345" rx="210" ry="16" fill="#0002"/>
+<rect x="80" y="235" width="230" height="84" fill="#f3e2bd"/>
+<rect x="66" y="222" width="26" height="110" rx="13" fill="#c8955a"/><rect x="298" y="222" width="26" height="110" rx="13" fill="#c8955a"/>
+<rect x="110" y="256" width="160" height="7" rx="3" fill="#c9a97a"/><rect x="110" y="274" width="175" height="7" rx="3" fill="#c9a97a"/><rect x="110" y="292" width="120" height="7" rx="3" fill="#c9a97a"/>
+<circle cx="262" cy="300" r="13" fill="#b0305c"/>
+<rect x="340" y="56" width="140" height="18" rx="6" fill="#8a5a2b"/><rect x="340" y="316" width="140" height="18" rx="6" fill="#8a5a2b"/>
+<rect x="348" y="74" width="10" height="242" fill="#8a5a2b"/><rect x="462" y="74" width="10" height="242" fill="#8a5a2b"/>
+<path d="M366 74h88c0 60-20 95-40 121 20 26 40 61 40 121h-88c0-60 20-95 40-121-20-26-40-61-40-121z" fill="#eaf4f8" stroke="#b9cdd6" stroke-width="3"/>
+<path d="M382 120h56c-6 30-18 52-28 66-10-14-22-36-28-66z" fill="#d9ae4c"/>
+<path d="M410 196v80" stroke="#d9ae4c" stroke-width="3"/><path d="M372 316c10-34 24-46 38-46s28 12 38 46z" fill="#d9ae4c"/>
+</svg>`};
 
 function stage(q,zoomed){
-  if(!q||!q.img){$('stage').innerHTML=palette;return}
+  if(!q||!q.img){$('stage').innerHTML=ILLUS[S.sub];return}
   const z=zoomed&&q.zoom;
   $('stage').innerHTML=`<div class="frame"><div class="mat"><div class="view"><img id="art" src="${src(q.img)}" alt="${Q.done?esc(P[q.img][0]):'The painting for this question'}" style="--ox:${q.zoom?q.zoom[0]:50}%;--oy:${q.zoom?q.zoom[1]:50}%;transform:scale(${z?q.zoom[2]:1})">${z?'<span class="lens">Detail</span>':''}</div></div><div class="light"></div></div>`;
 }
 
 function reveal(q){const a=$("art");if(!a)return stage(q,false);a.style.transform="scale(1)";if(Q.done)a.alt=P[q.img][0];document.querySelector(".lens")?.remove()}
-function dots(n){const r=S.res[n]||[];return DAYS[n].qs.map((_,i)=>`<i class="${i<r.length?(r[i]?'ok':'no'):''}${i===Q.i?' now':''}"></i>`).join('')}
+function dots(){const r=S.res[S.sub][S.day]||[];return cur().qs.map((_,i)=>`<i class="${i<r.length?(r[i]?'ok':'no'):''}${i===Q.i?' now':''}"></i>`).join('')}
 
 function ask(){
-  const d=S.day,q=DAYS[d].qs[Q.i];Q.done=false;Q.zoomed=!!q.zoom;Q.pick=[];Q.sel=null;
+  const d=S.day,day=cur(),q=day.qs[Q.i];Q.done=false;Q.zoomed=!!q.zoom;Q.pick=[];Q.sel=null;
   stage(q,Q.zoomed);
   let body='';
   if(q.t==='mc'||q.t==='tf'){
@@ -289,19 +469,19 @@ function ask(){
     Q.L=q.pairs.map((p,i)=>({i,l:p[0],img:p[2]}));Q.R=shuffle(q.pairs.map((p,i)=>({i,l:p[1]})));Q.m={};
     body=`<p style="margin:-6px 0 12px;color:var(--mut)">Tap one on the left, then its partner on the right.</p><div class="match" id="match"></div><div class="row"><button class="go" id="check" disabled>Check pairs</button></div>`;
   }
-  $('panel').innerHTML=`<div class="meta"><span>Day ${d+1} · ${esc(DAYS[d].n)} · ${Q.i+1} of ${DAYS[d].qs.length}</span><span class="dots">${dots(d)}</span></div><h2>${esc(q.q)}</h2>${body}<div id="fb"></div>`;
+  $('panel').innerHTML=`<div class="meta"><span>${SUBJ[S.sub].name} · Day ${d+1} · ${esc(day.n)} · ${Q.i+1} of ${day.qs.length}</span><span class="dots">${dots()}</span></div><h2>${esc(q.q)}</h2>${body}<div id="fb"></div>`;
   if(q.t==='order')tiles();
   if(q.t==='match')pairs();
 }
 
 function tiles(){
-  const q=DAYS[S.day].qs[Q.i];
+  const q=cur().qs[Q.i];
   $('tiles').innerHTML=Q.items.map(x=>{const k=Q.pick.indexOf(x.i);const cls=Q.done?(k===x.i?' ok':' no'):'';
     return `<button class="tile${cls}" data-t="${x.i}" ${Q.done?'disabled':''}>${x.img?`<img src="${src(x.img)}" alt="">`:''}${esc(x.l)}${k>-1?`<b>${k+1}</b>`:''}</button>`}).join('');
   if(!Q.done)$('check').disabled=Q.pick.length<q.items.length;
 }
 function pairs(){
-  const q=DAYS[S.day].qs[Q.i];const c={};Object.entries(Q.m).forEach(([l,r],k)=>{c['l'+l]=k;c['r'+r]=k});
+  const q=cur().qs[Q.i];const c={};Object.entries(Q.m).forEach(([l,r],k)=>{c['l'+l]=k;c['r'+r]=k});
   const cell=(x,s)=>{let cls='opt';if(Q.done){cls+=s==='l'?(Q.m[x.i]==x.i?' ok':' no'):''}else if(c[s+x.i]!==undefined)cls+=' p'+c[s+x.i];else if(s==='l'&&Q.sel===x.i)cls+=' sel';
     return `<button class="${cls}" data-${s}="${x.i}" ${Q.done?'disabled':''}>${x.img?`<img src="${src(x.img)}" alt="">`:''}${esc(x.l)}${Q.done&&s==='l'&&Q.m[x.i]!=x.i?`<br><small style="color:var(--mut)">→ ${esc(q.pairs[x.i][1])}</small>`:''}</button>`};
   $('match').innerHTML=Q.L.map((x,k)=>cell(x,'l')+cell(Q.R[k],'r')).join('');
@@ -309,42 +489,51 @@ function pairs(){
 }
 
 function answer(ok,note){
-  const d=S.day,q=DAYS[d].qs[Q.i];Q.done=true;
-  (S.res[d]=S.res[d]||[])[Q.i]=ok;art(q).forEach(x=>S.seen.includes(x)||S.seen.push(x));save();
+  const d=S.day,day=cur(),q=day.qs[Q.i];Q.done=true;
+  (S.res[S.sub][d]=S.res[S.sub][d]||[])[Q.i]=ok;art(q).forEach(x=>S.seen.includes(x)||S.seen.push(x));save();
   if(q.img)reveal(q);
-  const last=Q.i===DAYS[d].qs.length-1;
+  const last=Q.i===day.qs.length-1,bq=S.sub==='art'&&hasBonus(q);
   const lab=q.img?`<div class="label"><b>${esc(P[q.img][0])}</b><span>${esc(P[q.img][1])} · ${esc(P[q.img][2])} · ${esc(P[q.img][3])}</span></div>`:'';
-  $('fb').innerHTML=`<div class="fb"><div class="v ${ok?'ok':'no'}">${ok?pick(['Brilliant!','Spot on.','Gallery-worthy.','Exactly right.']):'Not quite.'}${note?' '+esc(note):''}</div>${lab}<p>${esc(q.f)}</p><div class="row"><button class="go" id="next">${last?'See my score':'Next question'}</button></div></div>`;
-  document.querySelector('.dots').innerHTML=dots(d);
-  $('next').focus({preventScroll:true});
+  $('fb').innerHTML=`<div class="fb"><div class="v ${ok?'ok':'no'}">${ok?pick(['Brilliant!','Spot on.','Exactly right.','Top marks.']):'Not quite.'}${note?' '+esc(note):''}</div>${bq?bonusHtml(q):''}<div id="more" ${bq?'hidden':''}>${lab}<p>${esc(q.f)}</p><div class="row"><button class="go" id="next">${last?'See my score':'Next question'}</button></div></div></div>`;
+  document.querySelector('.dots').innerHTML=dots();
+  if(!bq)$('next').focus({preventScroll:true});
   days();wall();
 }
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 
 function finish(){
-  const d=S.day,n=DAYS[d].qs.length,s=score(d),next=DAYS[d+1];
-  const msg=s===n?'A perfect score. Frame this result.':s>=n-2?'Lovely work – a proper art lover.':s>=n/2?'Nicely done. The gallery is filling up.':'A tricky one! Every painting you met is now in your gallery.';
+  const d=S.day,s=S.sub,day=cur(),n=day.qs.length,sc=score(s,d);
+  const msg=sc===n?'A perfect score!':sc>=n-2?'Lovely work.':sc>=n/2?'Nicely done.':s==='art'?'A tricky one! Every painting you met is now in your gallery.':'A tricky one – but now you know a few new things.';
   stage(null);
-  const imgs=DAYS[d].qs.filter(q=>q.img).map(q=>q.img);
+  const imgs=day.qs.filter(q=>q.img).map(q=>q.img);
   if(imgs.length)$('stage').innerHTML=`<div class="frame"><div class="mat"><div class="view"><img src="${src(imgs[imgs.length-1])}" alt="${esc(P[imgs[imgs.length-1]][0])}"></div></div><div class="light"></div></div>`;
+  const ns=ORDER.find(x=>!done(x,d));
   let nx='';
-  if(next)nx=open(d+1)?`<button class="go" id="goday" data-d="${d+1}">Start day ${d+2}</button>`:`<p>Day ${d+2} – <b>${esc(next.n)}</b> (${esc(next.lvl.toLowerCase())}) – opens ${esc(opensOn(d+1))}.</p>`;
-  else nx='<p>That was the final day. You made it through all seven galleries!</p>';
-  $('panel').innerHTML=`<div class="meta"><span>Day ${d+1} · ${esc(DAYS[d].n)}</span><span class="dots">${dots(d)}</span></div><div class="big">${s}/${n}</div><h2 style="margin:8px 0 10px">${esc(msg)}</h2>${nx}<div class="row"><button class="ghost" id="again">Replay day ${d+1}</button></div>`;
+  if(ns)nx=`<div class="row"><button class="go" data-d="${d}" data-s="${ns}">Next: ${SUBJ[ns].name}</button></div>`;
+  else if(d+1<LVL.length)nx=open(d+1)?`<p>That’s all three subjects for day ${d+1}!</p><div class="row"><button class="go" data-d="${d+1}">Start day ${d+2}</button></div>`:`<p>That’s all three subjects for today! Day ${d+2} (${esc(LVL[d+1].toLowerCase())}) opens ${esc(opensOn(d+1))}.</p>`;
+  else nx='<p>That was the final day. You made it through all seven days!</p>';
+  $('panel').innerHTML=`<div class="meta"><span>${SUBJ[s].name} · Day ${d+1} · ${esc(day.n)}</span><span class="dots">${dots()}</span></div><div class="big">${sc}/${n}</div>${s==='art'?`<p class="bon">★ ${bonus(d)} of ${bonusMax(d)} bonus points</p>`:''}<h2 style="margin:8px 0 10px">${esc(msg)}</h2>${nx}<div class="row"><button class="ghost" id="again">Replay ${SUBJ[s].name.toLowerCase()}, day ${d+1}</button></div>`;
 }
 
-function go(d){
-  S.day=d;save();days();
-  const r=S.res[d]||[];Q={i:r.length};
-  if(done(d))finish();else ask();
+function go(d,s){
+  if(!s)s=ORDER.find(x=>!done(x,d))||S.sub;
+  S.day=d;S.sub=s;save();days();
+  const r=S.res[s][d]||[];Q={i:r.length};
+  if(done(s,d))finish();else ask();
 }
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  const q=S.day!=null&&DAYS[S.day].qs[Q.i];
-  if(b.dataset.d!==undefined){go(+b.dataset.d);$('panel').scrollIntoView({block:'nearest'});return}
-  if(b.id==='next'){Q.i++;Q.i>=DAYS[S.day].qs.length?finish():ask();if(innerWidth<860)$('stage').scrollIntoView({behavior:'smooth',block:'start'});return}
-  if(b.id==='again'){S.res[S.day]=[];save();days();Q={i:0};ask();return}
+  const q=S.day!=null&&cur().qs[Q.i];
+  if(b.dataset.d!==undefined){go(+b.dataset.d,b.dataset.s);$('panel').scrollIntoView({block:'nearest'});return}
+  if(b.id==='next'){Q.i++;Q.i>=cur().qs.length?finish():ask();if(innerWidth<860)$('stage').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(b.id==='again'){S.res[S.sub][S.day]=[];if(S.sub==='art')S.bonus[S.day]=[];save();days();Q={i:0};ask();return}
+  if(b.dataset.b!==undefined&&q&&q.img){
+    const ok=b.dataset.b===q.img;(S.bonus[S.day]=S.bonus[S.day]||[])[Q.i]=ok;save();
+    b.parentNode.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.b===q.img)x.classList.add('ok')});
+    if(!ok)b.classList.add('no');
+    b.closest('.bonus').insertAdjacentHTML('beforeend',`<p class="v ${ok?'ok':'no'}">${ok?'Bonus point! ★':'Not this time – it was '+esc(P[q.img][2])+'.'}</p>`);
+    $('more').hidden=false;$('next').focus({preventScroll:true});days();return}
   if(Q.done||!q)return;
   if(b.id==='zoom'){reveal(q);b.remove();return}
   if(b.dataset.o!==undefined){
@@ -366,13 +555,17 @@ addEventListener('hashchange',()=>{days()});
 
 function start(saved){
   S=(saved&&saved.start)?saved:(load()||{});
-  if(!S.start)S={start:today(),res:[],day:0};
-  if(!Array.isArray(S.res))S.res=[];
+  if(!S.start)S={start:today(),res:{},day:0,sub:'art'};
+  if(Array.isArray(S.res))S.res={art:S.res};
+  if(!S.res||typeof S.res!=='object')S.res={};
+  ORDER.forEach(k=>{if(!Array.isArray(S.res[k]))S.res[k]=[]});
+  if(!SUBJ[S.sub])S.sub='art';
   if(!Array.isArray(S.seen))S.seen=[];
+  if(!Array.isArray(S.bonus))S.bonus=[];
   let d=S.day??0;
   if(!open(d))d=0;
-  if(done(d)){for(let i=0;i<DAYS.length;i++)if(open(i)&&!done(i)){d=i;break}}
-  save();wall();go(d);
+  if(doneCount(d)===3){for(let i=0;i<LVL.length;i++)if(open(i)&&doneCount(i)<3){d=i;break}}
+  save();wall();go(d,done(S.sub,d)?undefined:S.sub);
 }
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
