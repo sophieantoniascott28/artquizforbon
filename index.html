@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daily Quiz for Bonnie</title>
-<meta name="claude:search" content="A seven-day quiz for Bonnie with an art, a literature and a history round each day, starting easy and getting harder. Mixes multiple choice, zoom-in painting details, bonus points for dating paintings, guess-the-year sliders, timeline ordering and matching pairs, on a baby-pink background with a personal art gallery that fills up as you play.">
+<title>Daily Quiz for Bon</title>
+<meta name="claude:search" content="A seven-day quiz for Bonnie with an art, a literature and a history round each day, plus a short daily read with three questions on it, starting easy and getting harder. Mixes multiple choice, zoom-in painting details, bonus points for dating paintings, guess-the-year sliders, timeline ordering and matching pairs, on a baby-pink background with a personal art gallery that fills up as you play.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
@@ -31,13 +31,16 @@ header p{margin:4px 0 0;color:var(--mut)}
 .day[aria-current=true]{background:var(--cta);color:#fff;border-color:var(--cta)}
 .day[aria-current=true] small{color:#ffe3ec}
 .day:disabled{opacity:.55;cursor:default}
-#subs{display:flex;gap:10px;max-width:1240px;margin:auto;padding-block:0 10px}
-.sub{flex:1 1 0;min-height:56px;padding:10px 14px;border-radius:12px;border:2px solid #3b1a2622;background:#ffffffa0;color:var(--ink);text-align:left;font-weight:700;line-height:1.25}
+#subs{display:flex;flex-wrap:wrap;gap:10px;max-width:1240px;margin:auto;padding-block:0 10px}
+.sub{flex:1 1 140px;min-height:56px;padding:10px 14px;border-radius:12px;border:2px solid #3b1a2622;background:#ffffffa0;color:var(--ink);text-align:left;font-weight:700;line-height:1.25}
+@media(max-width:700px){.sub{flex-basis:calc(50% - 5px)}}
 .sub small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
 .sub[aria-current=true]{background:var(--card);border-color:var(--cta);box-shadow:0 6px 16px #b0305c26}
 .bonus{margin-top:14px;padding:12px 14px;border-radius:10px;border:2px dashed var(--cta);background:color-mix(in srgb,var(--cta) 6%,var(--card))}
 .bonus>b{display:block;margin-bottom:10px;color:var(--cta)}
 .bon{margin:6px 0 0;font-weight:700;color:var(--gold2)}
+.read{font-size:17px;line-height:1.65}
+.read p{margin:0 0 12px}
 main{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;padding-block:10px 36px}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
 #stage{display:grid;place-items:center;min-height:300px}
@@ -104,7 +107,7 @@ footer{background:var(--wall2);color:var(--mut);font-size:13px;padding-block:0 2
 </head>
 <body>
 <header class="band">
-  <div><h1>Daily Quiz for Bonnie</h1><p>Art, literature and history – one round of each, every day. Spot a painting and you can win a bonus point for dating it.</p></div>
+  <div><h1>Daily Quiz for Bon</h1><p>Art, literature and history – one round of each, every day, plus a short read to learn something new. Spot a painting and you can win a bonus point for dating it.</p></div>
 </header>
 <nav class="band"><div id="days" aria-label="Days"></div><div id="subs" aria-label="Subjects"></div></nav>
 <main class="band">
@@ -231,7 +234,7 @@ const LIT=[
 {n:'Warm-up',qs:[
  {t:'mc',q:'In Romeo and Juliet, what is Juliet’s family name?',o:['Capulet','Montague','Lawrence','Mercutio'],a:0,f:'Romeo is a Montague. The play is set in Verona, and Shakespeare borrowed the story from a long poem by Arthur Brooke, published in 1562.'},
  {t:'mc',q:'Which children’s author also wrote the screenplay for a James Bond film?',o:['Roald Dahl','Enid Blyton','C. S. Lewis','Beatrix Potter'],a:0,f:'Dahl wrote You Only Live Twice (1967). He also adapted Chitty Chitty Bang Bang for film – a children’s book by Ian Fleming, Bond’s creator.'},
- {t:'mc',q:'Where does Sherlock Holmes live?',o:['221B Baker Street','10 Downing Street','32 Windsor Gardens','4 Privet Drive'],a:0,f:'Arthur Conan Doyle created Holmes in 1887. 32 Windsor Gardens is Paddington Bear’s home, and 4 Privet Drive is where Harry Potter grows up.'},
+ {t:'mc',q:'Where does Sherlock Holmes live?',o:['221B Baker Street','10 Downing Street','32 Windsor Gardens','7 Eccles Street'],a:0,f:'Arthur Conan Doyle created Holmes in 1887. 32 Windsor Gardens is Paddington Bear’s home, and 7 Eccles Street is Leopold Bloom’s in James Joyce’s Ulysses.'},
  {t:'tf',q:'True or false: in Alice’s Adventures in Wonderland, “Curiouser and curiouser!” is said by the Cheshire Cat.',a:1,f:'Alice says it herself, after growing so tall her feet are almost out of sight. “Lewis Carroll” was the pen name of the Oxford mathematician Charles Dodgson.'},
  {t:'match',q:'Match each novel to its author.',pairs:[['Rebecca','Daphne du Maurier'],['Brideshead Revisited','Evelyn Waugh'],['Far from the Madding Crowd','Thomas Hardy'],['Little Women','Louisa May Alcott']],f:'Hardy took the title Far from the Madding Crowd from Thomas Gray’s poem Elegy Written in a Country Churchyard.'},
  {t:'mc',q:'A traditional haiku has three lines. How many syllables are in each?',o:['5, 7 and 5','3, 5 and 3','7, 7 and 7','10, 10 and 10'],a:0,f:'Haiku come from Japan. The most famous haiku poet, Matsuo Bashō, wrote one about a frog jumping into an old pond.'},
@@ -301,7 +304,7 @@ const HIST=[
  {t:'mc',q:'Which of Henry VIII’s six wives was the mother of his son, Edward VI?',o:['Jane Seymour','Catherine of Aragon','Anne Boleyn','Catherine Parr'],a:0,f:'Jane died days after giving birth in 1537, and Henry chose to be buried beside her. A rhyme helps with the wives: “Divorced, beheaded, died; divorced, beheaded, survived.”'},
  {t:'match',q:'Match each Wonder of the Ancient World to where it stood.',pairs:[['The Hanging Gardens','Babylon'],['The Colossus','Rhodes'],['The Lighthouse','Alexandria'],['The Mausoleum','Halicarnassus']],f:'Only one of the Seven Wonders of the Ancient World still stands – the Great Pyramid of Giza.'},
  {t:'mc',q:'On what date was D-Day, when Allied troops landed on the beaches of Normandy?',o:['6 June 1944','8 May 1945','1 September 1939','11 November 1918'],a:0,f:'More than 150,000 troops landed on five beaches on the first day. 8 May 1945 was VE Day, when the war in Europe ended.'},
- {t:'mc',q:'What did the Romans call London?',o:['Londinium','Londonia','Aquae Sulis','Eboracum'],a:0,f:'The Romans founded it around AD 47. Aquae Sulis was their name for Bath, and Eboracum was York.'}
+ {t:'mc',q:'Which British city did the Romans call Eboracum?',o:['York','Chester','Colchester','Lincoln'],a:0,f:'Constantine the Great was proclaimed emperor at Eboracum in AD 306. The Romans called Chester Deva, Colchester Camulodunum and Lincoln Lindum.'}
 ]},
 {n:'Kings and queens',qs:[
  {t:'mc',q:'After Elizabeth II, which British monarch reigned the longest?',o:['Victoria','George III','Henry III','Edward III'],a:0,f:'Victoria reigned for 63 years, from 1837 to 1901. George III comes third, with almost 60.'},
@@ -359,8 +362,75 @@ const HIST=[
 ]}
 ];
 
-const SUBJ={art:{name:'Art',days:ART},lit:{name:'Literature',days:LIT},hist:{name:'History',days:HIST}};
-const ORDER=['art','lit','hist'];
+/* Learn: a short read each day, then three questions answered from it. ill = which drawing to show when there is no painting */
+const LEARN=[
+{n:'The Bayeux Tapestry',ill:'hist',read:[
+ 'The Bayeux Tapestry tells the story of 1066, when William, Duke of Normandy, crossed the Channel and defeated King Harold at the Battle of Hastings. It reads like a comic strip, one scene after another, along a strip of cloth nearly 70 metres long and only about half a metre high.',
+ 'Despite its name, it isn’t a tapestry at all. A tapestry is woven, with the picture built into the cloth; this is an embroidery, stitched in coloured wool onto linen. It was probably made in England in the 1070s, most likely for Bishop Odo, William’s half-brother.',
+ 'Look closely and you’ll find more than battles: a feast, ships packed with horses, and Halley’s Comet, which blazed across the sky in 1066 and was taken as an omen. The figure with an arrow in his eye is labelled as Harold – but historians still argue whether that’s really how he died. The final scenes are lost.'],
+qs:[
+ {t:'mc',q:'What is the Bayeux Tapestry actually made with?',o:['Wool stitched onto linen','Silk woven on a loom','Paint on canvas','Gold thread on velvet'],a:0,f:'That’s why it’s really an embroidery: in a true tapestry the picture is woven into the cloth itself.'},
+ {t:'tf',q:'True or false: the Bayeux Tapestry is about 7 metres long.',a:1,f:'It’s nearly 70 metres – longer than an Olympic swimming pool – and only about half a metre high.'},
+ {t:'mc',q:'Which sight in the sky appears in the tapestry, seen as an omen in 1066?',o:['Halley’s Comet','A solar eclipse','The Northern Lights','A blood-red moon'],a:0,f:'Halley’s Comet comes back roughly every 76 years. In 1066 it was read as a sign of disaster – and for Harold, it was.'}
+]},
+{n:'The story of blue',img:'pearl',read:[
+ 'For centuries the finest blue a painter could buy was ultramarine, made by grinding up a stone called lapis lazuli. The best came from mines in the mountains of Afghanistan, and it travelled so far to reach Europe that its name means “beyond the sea”.',
+ 'It could cost more than gold, so patrons sometimes wrote into contracts exactly how much ultramarine a painter had to use. It was saved for the most important parts of a picture – above all, the robes of the Virgin Mary. Vermeer used it anyway: the blue of the turban in Girl with a Pearl Earring is ultramarine.',
+ 'Then, in Berlin in the early 1700s, a colour-maker trying to make a red ended up with a deep blue by accident. Prussian blue was the first modern man-made pigment, and it was cheap. A century later, Hokusai used it for the sea in The Great Wave.'],
+qs:[
+ {t:'mc',q:'Ultramarine was made by grinding up which stone?',o:['Lapis lazuli','Turquoise','Sapphire','Malachite'],a:0,f:'Malachite, a green stone, was ground up for paint too – but lapis lazuli was the prize.'},
+ {t:'mc',q:'Because it was so expensive, what was ultramarine usually saved for?',o:['The Virgin Mary’s robes','Skies and seas','Backgrounds','The painter’s signature'],a:0,f:'Blue became Mary’s colour partly because it was the most precious paint a painter could give her.'},
+ {t:'tf',q:'True or false: Prussian blue was discovered by accident.',a:0,f:'The colour-maker was trying to make a red. Cheap and strong, Prussian blue soon spread around the world – all the way to Japan.'}
+]},
+{n:'How Gothic novels began',ill:'lit',read:[
+ 'In 1764 a book appeared called The Castle of Otranto. Its preface claimed it was a translation of an old Italian manuscript, found in the library of an ancient family in the north of England. In fact it was written by Horace Walpole, son of Britain’s first prime minister and a lover of all things medieval.',
+ 'The story opens with a giant helmet falling from the sky and crushing a young prince on his wedding day. Then come a portrait that steps out of its frame, a secret underground passage, a ghostly prophecy and a heroine fleeing through the dark. Walpole said the idea came to him in a dream.',
+ 'When the book became a hit, Walpole admitted he had written it, and the second edition carried a new subtitle: A Gothic Story. A whole genre followed – Ann Radcliffe’s thrillers, then Frankenstein and Dracula – and Jane Austen poked fun at the craze in Northanger Abbey.'],
+qs:[
+ {t:'tf',q:'True or false: Horace Walpole put his own name on the first edition of The Castle of Otranto.',a:1,f:'He pretended it was an old Italian manuscript, and only owned up once the book was a success.'},
+ {t:'mc',q:'What kills the young prince at the start of the story?',o:['A giant helmet falling from the sky','A poisoned wedding cup','A collapsing tower','A ghostly knight'],a:0,f:'It’s a wonderfully strange opening, and it sets the tone: in Gothic novels, the impossible keeps happening.'},
+ {t:'mc',q:'Which novelist poked fun at the Gothic craze in Northanger Abbey?',o:['Jane Austen','Ann Radcliffe','Mary Shelley','Charlotte Brontë'],a:0,f:'Austen’s heroine, Catherine Morland, has read so many Gothic novels that she starts seeing sinister secrets everywhere.'}
+]},
+{n:'Tutankhamun’s tomb',ill:'hist',read:[
+ 'Tutankhamun became pharaoh of Egypt when he was about nine years old, around 1332 BC, and died roughly ten years later. He was not an especially important king. But his tomb in the Valley of the Kings was buried under rubble from later building work, so it lay almost untouched for over 3,000 years, while nearly every other royal tomb there was robbed.',
+ 'In November 1922 the British archaeologist Howard Carter, paid for by Lord Carnarvon, uncovered steps leading down to a sealed door. Peering in by candlelight, Carter was asked whether he could see anything. “Yes,” he replied, “wonderful things.” Recording and clearing the tomb’s 5,000-odd objects took about ten years.',
+ 'The most famous find is Tutankhamun’s gold mask, which weighs about 10 kilograms. When Lord Carnarvon died a few months after the tomb was opened – from an infected mosquito bite – newspapers invented “the curse of the pharaohs”. Carter himself lived for another 16 years.'],
+qs:[
+ {t:'mc',q:'About how old was Tutankhamun when he became pharaoh?',o:['About 9','About 19','About 29','About 39'],a:0,f:'He died at around 19, so he was still a teenager for his whole reign.'},
+ {t:'mc',q:'Who led the dig that found the tomb in 1922?',o:['Howard Carter','Lord Carnarvon','Flinders Petrie','Heinrich Schliemann'],a:0,f:'Lord Carnarvon paid for it. Schliemann was the man who dug up what he believed was Troy.'},
+ {t:'mc',q:'What really killed Lord Carnarvon in 1923?',o:['An infected mosquito bite','A snake bite','Poison','A fall inside the tomb'],a:0,f:'He nicked the bite while shaving, it became infected, and he died of blood poisoning – the “curse” was a newspaper invention.'}
+]},
+{n:'Frida Kahlo',ill:'art',read:[
+ 'Frida Kahlo was born in 1907 in Coyoacán, Mexico City, in the house now known as the Blue House – today a museum about her life. Polio as a child left her right leg thinner than her left.',
+ 'At 18 she was badly hurt when the bus she was riding in crashed into a tram. Stuck in bed for months, she began to paint, using a mirror fixed above her bed. “I paint myself because I am so often alone,” she said, “and because I am the subject I know best.” About a third of her paintings are self-portraits.',
+ 'She married the famous Mexican muralist Diego Rivera – twice. She wore traditional Tehuana dresses to celebrate her Mexican roots, and in 1939 the Louvre bought her painting The Frame, the first work by a 20th-century Mexican artist to enter its collection.'],
+qs:[
+ {t:'mc',q:'What is the house where Frida Kahlo was born called?',o:['The Blue House','The Pink House','The Yellow House','The Red House'],a:0,f:'The Yellow House was Van Gogh’s home in Arles. The Blue House in Mexico City is now the Frida Kahlo Museum.'},
+ {t:'mc',q:'After her bus accident, how did Kahlo paint herself while stuck in bed?',o:['With a mirror fixed above her bed','By copying photographs','By describing herself to a friend','From memory, with her eyes closed'],a:0,f:'The mirror let her study her own face for hours, and self-portraits became her signature.'},
+ {t:'tf',q:'True or false: Frida Kahlo and Diego Rivera married each other twice.',a:0,f:'They married in 1929, divorced in 1939 and remarried in 1940.'}
+]},
+{n:'Johnson’s Dictionary',ill:'lit',read:[
+ 'In 1746 a group of London booksellers paid Samuel Johnson to write a dictionary of the English language. He promised to finish it in three years. It took him about nine, working in an attic off Fleet Street with a few helpers copying out quotations.',
+ 'Published in 1755, it defined around 42,000 words, and Johnson showed what they meant with about 114,000 quotations from writers such as Shakespeare and Milton – a new idea at the time. It remained the leading English dictionary for over a century, until the Oxford English Dictionary came along.',
+ 'Johnson let his personality show. He defined a lexicographer as “a writer of dictionaries; a harmless drudge”, and oats as “a grain, which in England is generally given to horses, but in Scotland supports the people”.'],
+qs:[
+ {t:'mc',q:'How long did Johnson originally promise the dictionary would take?',o:['Three years','One year','Nine years','Twenty years'],a:0,f:'It actually took about nine. Told that the forty members of the French Academy had needed forty years for theirs, Johnson joked that one Englishman must be worth sixteen hundred Frenchmen.'},
+ {t:'mc',q:'How did Johnson define a “lexicographer”?',o:['A writer of dictionaries; a harmless drudge','A collector of rare and curious words','A scholar of ancient languages','One who quarrels about spelling'],a:0,f:'He was poking fun at himself – a lexicographer is someone who writes dictionaries.'},
+ {t:'slider',q:'Guess the year: when was Johnson’s Dictionary published?',min:1600,max:1900,a:1755,tol:10,f:'1755 – the same year as the great Lisbon earthquake, and about 20 years before the American Declaration of Independence.'}
+]},
+{n:'The Terracotta Army',ill:'hist',read:[
+ 'In 1974, farmers digging a well near the city of Xi’an in China struck pieces of a clay figure. They had found the edge of one of the greatest archaeological discoveries ever: an army of life-size soldiers buried to guard the tomb of Qin Shi Huang, the first emperor of a united China, who died in 210 BC.',
+ 'Archaeologists think there are around 8,000 soldiers, along with horses, chariots and real bronze weapons. The figures were made in parts but finished by hand, so no two faces are quite the same. They were once brightly painted – but when they were dug up, the paint began to curl and flake off within minutes of meeting the air.',
+ 'The emperor’s own burial mound nearby has still not been opened. The ancient historian Sima Qian wrote that it held rivers of mercury, and modern soil tests have found unusually high mercury levels there. Archaeologists are waiting until they can explore it without causing damage.'],
+qs:[
+ {t:'mc',q:'How was the Terracotta Army discovered?',o:['Farmers digging a well','Builders laying a road','An earthquake split the ground','A satellite photograph'],a:0,f:'They were looking for water in a drought and found a buried army instead.'},
+ {t:'tf',q:'True or false: the soldiers were originally painted in bright colours.',a:0,f:'Traces of paint survive, and scientists now try to protect the colour as soon as a new figure is uncovered.'},
+ {t:'mc',q:'According to an ancient historian, what flowed in rivers inside the emperor’s tomb?',o:['Mercury','Gold','Wine','Blood'],a:0,f:'Sima Qian wrote that the rivers and seas of the empire were recreated in mercury – and the soil tests suggest he may have been right.'}
+]}
+];
+
+const SUBJ={art:{name:'Art',days:ART},lit:{name:'Literature',days:LIT},hist:{name:'History',days:HIST},learn:{name:'Learn',days:LEARN}};
+const ORDER=['art','lit','hist','learn'];
 const LVL=['Easy','Easy','Getting going','Medium','Medium','Hard','Hardest'];
 
 const KEY='bonniequiz.v2';
@@ -394,7 +464,7 @@ function bonusHtml(q){
 
 function days(){
   $('days').innerHTML=LVL.map((lvl,i)=>{
-    const o=open(i),k=doneCount(i),st=!o?'Opens '+opensOn(i):k===3?'All done ✓':k?k+' of 3 done':lvl;
+    const o=open(i),k=doneCount(i),st=!o?'Opens '+opensOn(i):k===ORDER.length?'All done ✓':k?k+' of '+ORDER.length+' done':lvl;
     return `<button class="day" data-d="${i}" ${o?'':'disabled'} aria-current="${S.day===i}">Day ${i+1}<small>${esc(st)}</small></button>`}).join('');
   const d=S.day;
   $('subs').innerHTML=ORDER.map(s=>{
@@ -443,9 +513,19 @@ hist:`<svg viewBox="0 0 520 380" role="img" aria-label="An hourglass and an old 
 </svg>`};
 
 function stage(q,zoomed){
-  if(!q||!q.img){$('stage').innerHTML=ILLUS[S.sub];return}
+  if(!q||!q.img){const L=S.sub==='learn'&&cur();$('stage').innerHTML=L&&L.img?framed(L.img):ILLUS[L?L.ill:S.sub];return}
   const z=zoomed&&q.zoom;
   $('stage').innerHTML=`<div class="frame"><div class="mat"><div class="view"><img id="art" src="${src(q.img)}" alt="${Q.done?esc(P[q.img][0]):'The painting for this question'}" style="--ox:${q.zoom?q.zoom[0]:50}%;--oy:${q.zoom?q.zoom[1]:50}%;transform:scale(${z?q.zoom[2]:1})">${z?'<span class="lens">Detail</span>':''}</div></div><div class="light"></div></div>`;
+}
+
+const framed=id=>`<div class="frame"><div class="mat"><div class="view"><img src="${src(id)}" alt="${esc(P[id][0])}"></div></div><div class="light"></div></div>`;
+
+function lesson(){
+  const d=S.day,L=cur();Q={i:0};
+  stage(null);
+  if(L.img&&!S.seen.includes(L.img)){S.seen.push(L.img);save();wall()}
+  const lab=L.img?`<div class="label"><b>${esc(P[L.img][0])}</b><span>${esc(P[L.img][1])} · ${esc(P[L.img][2])} · ${esc(P[L.img][3])}</span></div>`:'';
+  $('panel').innerHTML=`<div class="meta"><span>Learn · Day ${d+1} · A short read, then ${L.qs.length} questions</span></div><h2>${esc(L.n)}</h2><div class="read">${L.read.map(p=>`<p>${esc(p)}</p>`).join('')}</div>${lab}<div class="row"><button class="go" id="ready">I’ve read it – ask me the questions</button></div>`;
 }
 
 function reveal(q){const a=$("art");if(!a)return stage(q,false);a.style.transform="scale(1)";if(Q.done)a.alt=P[q.img][0];document.querySelector(".lens")?.remove()}
@@ -510,16 +590,16 @@ function finish(){
   const ns=ORDER.find(x=>!done(x,d));
   let nx='';
   if(ns)nx=`<div class="row"><button class="go" data-d="${d}" data-s="${ns}">Next: ${SUBJ[ns].name}</button></div>`;
-  else if(d+1<LVL.length)nx=open(d+1)?`<p>That’s all three subjects for day ${d+1}!</p><div class="row"><button class="go" data-d="${d+1}">Start day ${d+2}</button></div>`:`<p>That’s all three subjects for today! Day ${d+2} (${esc(LVL[d+1].toLowerCase())}) opens ${esc(opensOn(d+1))}.</p>`;
+  else if(d+1<LVL.length)nx=open(d+1)?`<p>That’s everything for day ${d+1}!</p><div class="row"><button class="go" data-d="${d+1}">Start day ${d+2}</button></div>`:`<p>That’s everything for today! Day ${d+2} (${esc(LVL[d+1].toLowerCase())}) opens ${esc(opensOn(d+1))}.</p>`;
   else nx='<p>That was the final day. You made it through all seven days!</p>';
-  $('panel').innerHTML=`<div class="meta"><span>${SUBJ[s].name} · Day ${d+1} · ${esc(day.n)}</span><span class="dots">${dots()}</span></div><div class="big">${sc}/${n}</div>${s==='art'?`<p class="bon">★ ${bonus(d)} of ${bonusMax(d)} bonus points</p>`:''}<h2 style="margin:8px 0 10px">${esc(msg)}</h2>${nx}<div class="row"><button class="ghost" id="again">Replay ${SUBJ[s].name.toLowerCase()}, day ${d+1}</button></div>`;
+  $('panel').innerHTML=`<div class="meta"><span>${SUBJ[s].name} · Day ${d+1} · ${esc(day.n)}</span><span class="dots">${dots()}</span></div><div class="big">${sc}/${n}</div>${s==='art'?`<p class="bon">★ ${bonus(d)} of ${bonusMax(d)} bonus points</p>`:''}<h2 style="margin:8px 0 10px">${esc(msg)}</h2>${nx}<div class="row"><button class="ghost" id="again">${s==='learn'?'Read it again':'Replay '+SUBJ[s].name.toLowerCase()+', day '+(d+1)}</button></div>`;
 }
 
 function go(d,s){
   if(!s)s=ORDER.find(x=>!done(x,d))||S.sub;
   S.day=d;S.sub=s;save();days();
   const r=S.res[s][d]||[];Q={i:r.length};
-  if(done(s,d))finish();else ask();
+  if(done(s,d))finish();else if(s==='learn'&&!r.length)lesson();else ask();
 }
 
 document.addEventListener('click',e=>{
@@ -527,7 +607,8 @@ document.addEventListener('click',e=>{
   const q=S.day!=null&&cur().qs[Q.i];
   if(b.dataset.d!==undefined){go(+b.dataset.d,b.dataset.s);$('panel').scrollIntoView({block:'nearest'});return}
   if(b.id==='next'){Q.i++;Q.i>=cur().qs.length?finish():ask();if(innerWidth<860)$('stage').scrollIntoView({behavior:'smooth',block:'start'});return}
-  if(b.id==='again'){S.res[S.sub][S.day]=[];if(S.sub==='art')S.bonus[S.day]=[];save();days();Q={i:0};ask();return}
+  if(b.id==='again'){S.res[S.sub][S.day]=[];if(S.sub==='art')S.bonus[S.day]=[];save();days();Q={i:0};S.sub==='learn'?lesson():ask();return}
+  if(b.id==='ready'){Q={i:0};ask();$('panel').scrollIntoView({block:'nearest'});return}
   if(b.dataset.b!==undefined&&q&&q.img){
     const ok=b.dataset.b===q.img;(S.bonus[S.day]=S.bonus[S.day]||[])[Q.i]=ok;save();
     b.parentNode.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.b===q.img)x.classList.add('ok')});
@@ -564,7 +645,7 @@ function start(saved){
   if(!Array.isArray(S.bonus))S.bonus=[];
   let d=S.day??0;
   if(!open(d))d=0;
-  if(doneCount(d)===3){for(let i=0;i<LVL.length;i++)if(open(i)&&doneCount(i)<3){d=i;break}}
+  if(doneCount(d)===ORDER.length){for(let i=0;i<LVL.length;i++)if(open(i)&&doneCount(i)<3){d=i;break}}
   save();wall();go(d,done(S.sub,d)?undefined:S.sub);
 }
 window.claude?.hot?.snapshot?.(()=>S);
