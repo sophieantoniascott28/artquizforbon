@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily art quiz for Bonnie</title>
+<meta name="claude:search" content="A seven-day art quiz that unlocks one round per day, starting easy and getting harder. Each round mixes famous paintings, art movements, periods and techniques, with zoom-in details, a guess-the-year slider, timeline ordering and matching pairs. Styled like a gallery with a red wall, gilt frames and museum labels, and a personal gallery that fills up as you play.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--wall:light-dark(#7a1626,#3a0b14);--wall2:light-dark(#66111f,#2c080f);
+--gold:#d9ae4c;--gold2:#8a6420;
+--card:light-dark(#fbf5ec,#1f1416);--ink:light-dark(#22171a,#f3e9e2);--mut:light-dark(#6b5a5d,#bba9ac);
+--line:light-dark(#e2d6c9,#3b2a2d);--ok:light-dark(#1f7a4a,#5cc98c);--bad:light-dark(#b3261e,#ff8a80);
+--btn:light-dark(#fff,#2a1c1f);--cta:light-dark(#7a1626,#d9ae4c);--cta-ink:light-dark(#fff,#2a1a08)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--wall);color:#fbf3ea;font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding-inline:max(4vw,16px)}
+header{padding-block:22px 10px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;max-width:1240px;margin:auto}
+header h1{font-size:clamp(32px,5vw,48px)}
+header p{margin:4px 0 0;color:#f0d9c9}
+#days{display:flex;gap:8px;overflow-x:auto;padding-block:6px 14px;max-width:1240px;margin:auto}
+.day{flex:none;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid #ffffff40;background:#ffffff14;color:#fbf3ea;text-align:left;line-height:1.2}
+.day small{display:block;font-size:13px;color:#f0d9c9}
+.day[aria-current=true]{background:var(--gold);color:#2a1a08;border-color:var(--gold)}
+.day[aria-current=true] small{color:#4a3210}
+.day:disabled{opacity:.55;cursor:default}
+main{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;padding-block:10px 36px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+#stage{display:grid;place-items:center;min-height:300px}
+.frame{position:relative;padding:clamp(10px,1.6vw,18px);background:linear-gradient(135deg,#f3d27a,#b07d2a 45%,#e8c463 70%,#8a6420);border-radius:4px;box-shadow:0 18px 40px #0007,inset 0 0 0 2px #fff4,inset 0 0 0 6px #0002;max-width:100%}
+.mat{background:#f4ede0;padding:clamp(6px,1vw,12px);box-shadow:inset 0 2px 6px #0005}
+.view{position:relative;overflow:hidden;background:#111;line-height:0}
+.view img{display:block;max-width:100%;max-height:min(62vh,640px);width:auto;height:auto;transition:transform .7s ease;transform-origin:var(--ox,50%) var(--oy,50%)}
+.light{position:absolute;inset:auto 10% -26px;height:26px;background:radial-gradient(closest-side,#0006,transparent)}
+.lens{position:absolute;left:10px;top:10px;line-height:1.2;background:#000a;color:#fff;font-size:13px;padding:4px 8px;border-radius:6px}
+#stage svg{width:min(100%,520px);height:auto}
+.panel{background:var(--card);color:var(--ink);border-radius:14px;padding:clamp(18px,2.4vw,28px);box-shadow:0 14px 34px #0005}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--mut);font-size:14px;margin-bottom:10px}
+.dots{display:flex;gap:5px;align-items:center}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.ok{background:var(--ok)}.dots i.no{background:var(--bad)}.dots i.now{outline:2px solid var(--gold2);outline-offset:1px}
+.panel h2{font-size:clamp(24px,3vw,32px);margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opt{min-height:48px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--btn);color:var(--ink);text-align:left}
+.opt:hover:not(:disabled){border-color:var(--gold2)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--btn))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--btn))}
+.opt.sel{border-color:var(--gold2);background:color-mix(in srgb,var(--gold) 22%,var(--btn))}
+.tf{grid-template-columns:1fr 1fr}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.go{min-height:46px;padding:10px 20px;border-radius:10px;border:0;background:var(--cta);color:var(--cta-ink);font-weight:700}
+.go:disabled{opacity:.4;cursor:default}
+.ghost{min-height:46px;padding:10px 16px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.tile{position:relative;min-height:56px;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--btn);color:var(--ink);text-align:center;line-height:1.25}
+.tile img{display:block;width:100%;height:84px;object-fit:cover;border-radius:6px;margin-bottom:6px}
+.tile b{position:absolute;top:-10px;right:-8px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#2a1a08;display:grid;place-items:center;font-size:15px}
+.tile.ok{border-color:var(--ok)}.tile.no{border-color:var(--bad)}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px}
+.match .opt{font-size:15px;padding:8px 10px}
+.match img{width:100%;height:70px;object-fit:cover;border-radius:6px;display:block;margin-bottom:4px}
+.p0{--pc:#d9ae4c}.p1{--pc:#4f8fd9}.p2{--pc:#d96b9b}.p3{--pc:#59b386}
+.match .opt[class*=" p"]{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 20%,var(--btn))}
+.yr{font:400 clamp(40px,6vw,56px)/1 "DM Serif Display",Georgia,serif;text-align:center;margin:6px 0}
+input[type=range]{width:100%;height:44px;accent-color:var(--cta)}
+.scale{display:flex;justify-content:space-between;color:var(--mut);font-size:14px}
+.fb{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.fb .v{font-weight:700;font-size:18px}
+.fb .v.ok{color:var(--ok)}.fb .v.no{color:var(--bad)}
+.label{margin:10px 0;padding:12px 14px;border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--card))}
+.label b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:20px;display:block;line-height:1.15}
+.label span{display:block;color:var(--mut);font-size:14px}
+.fb p{margin:8px 0 0}
+.big{font:400 clamp(56px,9vw,88px)/1 "DM Serif Display",Georgia,serif;color:var(--cta)}
+#gal{background:var(--wall2);padding-block:30px 44px}
+#gal>div{max-width:1240px;margin:auto}
+#gal h2{font-size:clamp(28px,4vw,38px)}
+#gal>div>p{color:#f0d9c9;margin:6px 0 18px}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px;align-items:end}
+.wall figure{margin:0}
+.wall .frame{padding:7px;box-shadow:0 8px 18px #0006}
+.wall img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.wall figcaption{font-size:14px;line-height:1.3;margin-top:8px;color:#f6e6da}
+.wall figcaption span{display:block;color:#d8bcb0;font-size:13px}
+.empty{border:2px dashed #ffffff40;border-radius:8px;aspect-ratio:4/3;display:grid;place-items:center;color:#d8bcb0;font-size:14px;text-align:center;padding:8px}
+footer{background:var(--wall2);color:#d8bcb0;font-size:13px;padding-block:0 26px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div><h1>Daily art quiz for Bonnie</h1><p>A new gallery opens every day. Day 1 is a gentle warm-up.</p></div>
+</header>
+<nav class="band"><div id="days" aria-label="Days"></div></nav>
+<main class="band">
+  <div id="stage"></div>
+  <section class="panel" id="panel" aria-live="polite"><p>Loading the gallery…</p></section>
+</main>
+<section id="gal" class="band"><div>
+  <h2>Your gallery</h2>
+  <p>Every painting you meet gets hung here.</p>
+  <div class="wall" id="wall"></div>
+</div></section>
+<footer class="band">Paintings are public-domain images via Wikimedia Commons.</footer>
+
+<script>
+{
+const P={
+mona:['Mona Lisa','Leonardo da Vinci','c. 1503–1519','Louvre, Paris'],
+starry:['The Starry Night','Vincent van Gogh','1889','MoMA, New York'],
+scream:['The Scream','Edvard Munch','1893','National Museum, Oslo'],
+pearl:['Girl with a Pearl Earring','Johannes Vermeer','c. 1665','Mauritshuis, The Hague'],
+wave:['The Great Wave off Kanagawa','Katsushika Hokusai','c. 1831','Woodblock print; many impressions survive'],
+venus:['The Birth of Venus','Sandro Botticelli','c. 1484–1486','Uffizi, Florence'],
+kiss:['The Kiss','Gustav Klimt','1907–1908','Belvedere, Vienna'],
+sunrise:['Impression, Sunrise','Claude Monet','1872','Musée Marmottan Monet, Paris'],
+watch:['The Night Watch','Rembrandt van Rijn','1642','Rijksmuseum, Amsterdam'],
+adam:['The Creation of Adam','Michelangelo','c. 1508–1512','Sistine Chapel, Vatican City'],
+jatte:['A Sunday Afternoon on the Island of La Grande Jatte','Georges Seurat','1884–1886','Art Institute of Chicago'],
+galette:['Bal du moulin de la Galette','Pierre-Auguste Renoir','1876','Musée d’Orsay, Paris'],
+dance:['The Dance Class','Edgar Degas','1873–1876','Musée d’Orsay, Paris'],
+dejeuner:['Le Déjeuner sur l’herbe','Édouard Manet','1863','Musée d’Orsay, Paris'],
+cards:['The Card Players','Paul Cézanne','1890s','One of a series of five'],
+meninas:['Las Meninas','Diego Velázquez','1656','Prado, Madrid'],
+may:['The Third of May 1808','Francisco Goya','1814','Prado, Madrid'],
+haywain:['The Hay Wain','John Constable','1821','National Gallery, London'],
+temeraire:['The Fighting Temeraire','J. M. W. Turner','1839','National Gallery, London'],
+wanderer:['Wanderer above the Sea of Fog','Caspar David Friedrich','c. 1818','Hamburger Kunsthalle'],
+hunters:['The Hunters in the Snow','Pieter Bruegel the Elder','1565','Kunsthistorisches Museum, Vienna'],
+delights:['The Garden of Earthly Delights','Hieronymus Bosch','c. 1490–1510','Prado, Madrid'],
+arnolfini:['The Arnolfini Portrait','Jan van Eyck','1434','National Gallery, London'],
+ambassadors:['The Ambassadors','Hans Holbein the Younger','1533','National Gallery, London'],
+matthew:['The Calling of Saint Matthew','Caravaggio','1599–1600','San Luigi dei Francesi, Rome'],
+swing:['The Swing','Jean-Honoré Fragonard','1767','Wallace Collection, London'],
+mother:['Arrangement in Grey and Black No. 1 (Whistler’s Mother)','James McNeill Whistler','1871','Musée d’Orsay, Paris'],
+madamex:['Madame X','John Singer Sargent','1884','Metropolitan Museum of Art, New York'],
+gypsy:['The Sleeping Gypsy','Henri Rousseau','1897','MoMA, New York'],
+gauguin:['Where Do We Come From? What Are We? Where Are We Going?','Paul Gauguin','1897–1898','Museum of Fine Arts, Boston'],
+kandinsky:['Composition VII','Wassily Kandinsky','1913','Tretyakov Gallery, Moscow'],
+artemisia:['Self-Portrait as the Allegory of Painting','Artemisia Gentileschi','c. 1638–1639','Royal Collection, UK'],
+bath:['The Child’s Bath','Mary Cassatt','1893','Art Institute of Chicago'],
+shalott:['The Lady of Shalott','John William Waterhouse','1888','Tate Britain, London'],
+moulin:['At the Moulin Rouge','Henri de Toulouse-Lautrec','1892–1895','Art Institute of Chicago']
+};
+const EXT={};
+const src=id=>'img/'+id+(EXT[id]||'.jpg');
+
+/* a = index of the right answer in o (options are shuffled on screen) */
+const DAYS=[
+{n:'Warm-up',lvl:'Easy',qs:[
+ {t:'mc',img:'mona',q:'Who painted this?',o:['Leonardo da Vinci','Vincent van Gogh','Andy Warhol','Claude Monet'],a:0,f:'She has no visible eyebrows – they may have faded or been lost to centuries of cleaning.'},
+ {t:'mc',img:'starry',q:'What is this painting called?',o:['The Starry Night','Sunflowers','Water Lilies','Moonlight over the Sea'],a:0,f:'Van Gogh painted it from memory of the view from his window at the asylum in Saint-Rémy-de-Provence.'},
+ {t:'mc',q:'In traditional painting, which three are the primary colours?',o:['Red, yellow and blue','Red, green and blue','Orange, green and purple','Black, white and grey'],a:0,f:'Red, green and blue are the primaries for light (screens). Painters mixing pigments start from red, yellow and blue.'},
+ {t:'mc',img:'scream',zoom:[50,57,3.2],q:'Zoomed in! Which famous painting is this face from?',o:['The Scream','Mona Lisa','The Kiss','Girl with a Pearl Earring'],a:0,f:'Munch made several versions – two paintings, two pastels and a lithograph.'},
+ {t:'tf',img:'wave',q:'True or false: The Great Wave is a woodblock print, not a painting.',a:0,f:'It is from Hokusai’s series Thirty-six Views of Mount Fuji – spot the little mountain in the distance.'},
+ {t:'match',q:'Match each painting to its artist.',pairs:[['Mona Lisa','Leonardo da Vinci','mona'],['The Starry Night','Vincent van Gogh','starry'],['Girl with a Pearl Earring','Johannes Vermeer','pearl']],f:'Vermeer’s “girl” is a tronie – a study of a face, not a portrait of a known person.',hang:['pearl']},
+ {t:'mc',q:'Which museum is home to the Mona Lisa?',o:['The Louvre','The Uffizi','The British Museum','The Prado'],a:0,f:'It sits behind bulletproof glass and draws millions of visitors a year.'}
+]},
+{n:'Rebirth',lvl:'Easy',qs:[
+ {t:'mc',q:'“Renaissance” comes from French. What does it mean?',o:['Rebirth','Golden age','New light','Great art'],a:0,f:'It describes the revival of classical Greek and Roman ideas in Europe from about the 14th to 16th centuries.'},
+ {t:'mc',img:'venus',q:'Who painted this goddess arriving on a scallop shell?',o:['Sandro Botticelli','Michelangelo','Raphael','Titian'],a:0,f:'It is painted in tempera on canvas – unusual at the time, when most panel paintings were on wood.'},
+ {t:'mc',img:'adam',zoom:[38,45,3],q:'This famous detail is painted on a ceiling. Which one?',o:['The Sistine Chapel','Notre-Dame de Paris','St Paul’s Cathedral','The Louvre'],a:0,f:'Michelangelo painted the ceiling as a fresco between 1508 and 1512 – and he saw himself as a sculptor, not a painter.'},
+ {t:'slider',img:'watch',q:'Guess the year: when did Rembrandt finish The Night Watch?',min:1450,max:1850,a:1642,tol:20,f:'It is actually a daytime scene – layers of darkened varnish made people think it was set at night.'},
+ {t:'mc',img:'kiss',q:'What makes Klimt’s The Kiss shimmer?',o:['Gold leaf','Crushed glass','Silver foil','Mother-of-pearl'],a:0,f:'It comes from Klimt’s “Golden Period”. His father was a gold engraver.'},
+ {t:'mc',img:'sunrise',q:'This 1872 harbour view accidentally gave its name to a whole movement. Which?',o:['Impressionism','Expressionism','Romanticism','Cubism'],a:0,f:'A critic, Louis Leroy, mocked the title in an 1874 review and called the painters “Impressionists”. The name stuck.'},
+ {t:'mc',q:'Which of these is a sculpture, not a painting?',o:['Michelangelo’s David','The Birth of Venus','The Night Watch','The Kiss by Klimt'],a:0,f:'David is over 5 metres tall and carved from a single block of marble. Rodin also made a sculpture called The Kiss – but Klimt’s is a painting.'}
+]},
+{n:'Impressionists',lvl:'Getting going',qs:[
+ {t:'mc',img:'jatte',zoom:[46,78,3],q:'Look closely. What technique is this painting famous for?',o:['Pointillism – tiny dots of colour','Fresco – paint on wet plaster','Collage – glued paper','Drip painting'],a:0,f:'Seurat placed dots of pure colour side by side and let the viewer’s eye mix them. It took him about two years.'},
+ {t:'mc',img:'galette',q:'Who painted this sunny Paris dance?',o:['Pierre-Auguste Renoir','Claude Monet','Édouard Manet','Paul Cézanne'],a:0,f:'The Moulin de la Galette was an open-air dance hall in Montmartre, named after the flat cakes it sold.'},
+ {t:'match',q:'Match each artist to their movement.',pairs:[['Claude Monet','Impressionism'],['Pablo Picasso','Cubism'],['Salvador Dalí','Surrealism'],['Andy Warhol','Pop Art']],f:'Picasso developed Cubism with Georges Braque around 1907–1914.'},
+ {t:'mc',img:'dance',q:'This artist painted ballet dancers so often it became his signature. Who?',o:['Edgar Degas','Henri de Toulouse-Lautrec','Pierre-Auguste Renoir','Georges Seurat'],a:0,f:'Degas exhibited with the Impressionists, but disliked the label and preferred to call himself a realist.'},
+ {t:'tf',img:'dejeuner',q:'True or false: Manet’s picnic scene was praised as a respectable masterpiece when it was first shown in 1863.',a:1,f:'It caused a scandal at the Salon des Refusés – the show for works rejected by the official Paris Salon.'},
+ {t:'mc',q:'What does painting “en plein air” mean?',o:['Painting outdoors','Painting from memory','Painting in one sitting','Painting without a brush'],a:0,f:'New paint in metal tubes, from the 1840s, made it much easier to paint outside – the Impressionists loved it.'},
+ {t:'mc',img:'cards',q:'Picasso reportedly called the painter of this “the father of us all”. Who is it?',o:['Paul Cézanne','Paul Gauguin','Henri Matisse','Georges Braque'],a:0,f:'Cézanne’s way of building things from simple shapes paved the way for Cubism. One of the Card Players sold for a reported $250 million.'}
+]},
+{n:'Drama and romance',lvl:'Medium',qs:[
+ {t:'order',q:'Put these art movements in order, oldest first.',items:['Renaissance','Baroque','Romanticism','Impressionism'],f:'Roughly: Renaissance 1400s–1500s, Baroque 1600s, Romanticism around 1800–1850, Impressionism 1860s–1880s.'},
+ {t:'mc',img:'meninas',q:'Who painted this, and included himself at the easel?',o:['Diego Velázquez','Francisco Goya','El Greco','Peter Paul Rubens'],a:0,f:'The king and queen of Spain appear only as a reflection in the mirror on the back wall.'},
+ {t:'mc',img:'may',q:'What does Goya’s painting show?',o:['Napoleon’s soldiers executing Spanish civilians','A royal wedding','A religious procession','A bullfight'],a:0,f:'Goya painted it in 1814 to mark the Madrid uprising against the French. It is often called one of the first modern war paintings.'},
+ {t:'mc',img:'haywain',q:'Which English painter made this Suffolk landscape?',o:['John Constable','J. M. W. Turner','Thomas Gainsborough','William Blake'],a:0,f:'It shows Flatford Mill on the River Stour. It was a hit in Paris in 1824, where it won a gold medal.'},
+ {t:'mc',img:'temeraire',q:'Where can you find this Turner painting in your pocket?',o:['On the Bank of England £20 note','On a £1 coin','On a first-class stamp','On a London Underground map'],a:0,f:'The £20 note, issued in 2020, shows Turner and The Fighting Temeraire. In a 2005 BBC Radio 4 poll it was voted Britain’s greatest painting.'},
+ {t:'mc',img:'wanderer',q:'This lone figure gazing at nature belongs to which movement?',o:['Romanticism','Rococo','Realism','Cubism'],a:0,f:'Romantic painters loved emotion and the awe of nature. A figure seen from behind like this is called a Rückenfigur.'},
+ {t:'mc',q:'What does “chiaroscuro” mean?',o:['Strong contrast between light and dark','Painting on wet plaster','Mixing colours with egg yolk','Painting in tiny dots'],a:0,f:'It is Italian for “light-dark”. Caravaggio and Rembrandt are its great masters.'}
+]},
+{n:'Hidden secrets',lvl:'Medium',qs:[
+ {t:'mc',img:'hunters',q:'Who painted this winter village scene?',o:['Pieter Bruegel the Elder','Hieronymus Bosch','Jan van Eyck','Peter Paul Rubens'],a:0,f:'It was one of a series about the times of the year. Five of the paintings survive.'},
+ {t:'mc',img:'ambassadors',zoom:[47,86,2.3],q:'Something odd is stretched across the floor. Seen from the side, what is it?',o:['A skull','A lute','A dog','The artist’s signature'],a:0,f:'It is anamorphosis: the distorted skull only snaps into shape when you stand to the side of the painting – a reminder of death.'},
+ {t:'mc',img:'arnolfini',zoom:[50,30,4],q:'What is this round object on the back wall?',o:['A mirror reflecting the room','A clock','A stained-glass window','A golden plate'],a:0,f:'The mirror shows two extra figures in the doorway. Above it van Eyck wrote “Johannes de eyck fuit hic 1434” – “Jan van Eyck was here”.'},
+ {t:'tf',q:'True or false: Jan van Eyck invented oil painting.',a:1,f:'Oil paint was used before him, but he refined it so brilliantly that the myth stuck for centuries.'},
+ {t:'mc',img:'delights',q:'Who painted this strange triptych (a picture in three panels)?',o:['Hieronymus Bosch','Albrecht Dürer','Pieter Bruegel the Elder','Jan van Eyck'],a:0,f:'In the Hell panel there is a line of music written on someone’s bottom. People have played it.'},
+ {t:'mc',img:'matthew',q:'Caravaggio’s figures loom out of deep shadow. What is this dramatic style called?',o:['Tenebrism','Sfumato','Pointillism','Impasto'],a:0,f:'From the Italian tenebroso, “murky”. It is chiaroscuro turned up to the maximum.'},
+ {t:'slider',img:'hunters',q:'Guess the year: when did Bruegel paint The Hunters in the Snow?',min:1400,max:1800,a:1565,tol:20,f:'1565 – the winter of 1564–65 was one of the harshest of the Little Ice Age.'}
+]},
+{n:'Scandals and surprises',lvl:'Hard',qs:[
+ {t:'mc',img:'swing',q:'This flirty, frothy 18th-century style is called…',o:['Rococo','Baroque','Neoclassicism','Gothic'],a:0,f:'Look for the man in the bushes peeking up her skirt, and the lost shoe flying through the air.'},
+ {t:'mc',img:'mother',q:'What did Whistler actually call this painting?',o:['Arrangement in Grey and Black No. 1','Portrait of the Artist’s Mother','Symphony in White','Mother at Rest'],a:0,f:'Whistler wanted people to see it as an arrangement of colour and form – the nickname won anyway.'},
+ {t:'mc',img:'madamex',q:'Why did this portrait cause a scandal at the 1884 Paris Salon?',o:['One dress strap had slipped off her shoulder','She was shown smoking','She was painted with green skin','She was wearing men’s clothes'],a:0,f:'Sargent repainted the strap back onto her shoulder and soon moved to London.'},
+ {t:'order',q:'Put these paintings in the order they were made, oldest first.',items:[['The Arnolfini Portrait','arnolfini'],['The Night Watch','watch'],['The Swing','swing'],['The Starry Night','starry']],f:'1434, 1642, 1767 and 1889 – more than 450 years of painting.'},
+ {t:'mc',img:'gypsy',q:'Henri Rousseau was self-taught. What was his day job?',o:['Toll and customs clerk','Baker','Ship’s cook','Doctor'],a:0,f:'His nickname was “Le Douanier” – the customs officer. His style is called naïve art.'},
+ {t:'mc',img:'gauguin',q:'Where did Gauguin paint this huge canvas?',o:['Tahiti','Brittany','Provence','Japan'],a:0,f:'Gauguin wrote the title in French in the top left corner. It reads from right to left, from birth to death.'},
+ {t:'mc',q:'In 1888, after an argument with Gauguin, which painter cut off part of his own ear?',o:['Vincent van Gogh','Edvard Munch','Paul Cézanne','Henri de Toulouse-Lautrec'],a:0,f:'The two had been sharing the Yellow House in Arles for about two months.'}
+]},
+{n:'Expert gallery',lvl:'Hardest',qs:[
+ {t:'mc',img:'kandinsky',q:'Kandinsky is credited as one of the pioneers of what?',o:['Abstract art','Pop Art','Pointillism','Rococo'],a:0,f:'Kandinsky linked colours to sounds and named his works like music: Compositions, Improvisations and Impressions.'},
+ {t:'mc',img:'artemisia',q:'Who painted this self-portrait as the spirit of painting itself?',o:['Artemisia Gentileschi','Sofonisba Anguissola','Élisabeth Vigée Le Brun','Caravaggio'],a:0,f:'In 1616 she became the first woman admitted to the Accademia delle Arti del Disegno in Florence.'},
+ {t:'match',q:'Match each technique to what it means.',pairs:[['Fresco','Paint on wet plaster'],['Sfumato','Soft, smoky blending'],['Impasto','Thick, textured paint'],['Trompe-l’œil','An illusion that fools the eye']],f:'Sfumato comes from the Italian for smoke – Leonardo used it for the Mona Lisa’s smile.'},
+ {t:'mc',img:'bath',q:'Mary Cassatt showed with the Impressionists in Paris. Where was she born?',o:['The United States','France','England','Canada'],a:0,f:'She was born in Pennsylvania in 1844. Degas invited her to exhibit with the Impressionists.'},
+ {t:'mc',img:'shalott',q:'This painting was inspired by a poem. Who wrote it?',o:['Alfred, Lord Tennyson','William Wordsworth','Lord Byron','John Keats'],a:0,f:'Waterhouse painted the Lady of Shalott three times. His style followed the Pre-Raphaelites.'},
+ {t:'mc',img:'moulin',zoom:[45,17,2.6],q:'The painter hid himself in this Paris nightclub scene – the short man in a bowler hat. Who is he?',o:['Henri de Toulouse-Lautrec','Edgar Degas','Georges Seurat','Pierre-Auguste Renoir'],a:0,f:'He is walking beside his much taller cousin, who wears a top hat. He also made the famous Moulin Rouge posters.'},
+ {t:'slider',img:'mona',q:'Final question: in what year was the Mona Lisa stolen from the Louvre?',min:1800,max:2000,a:1911,tol:5,f:'In 1911 Vincenzo Peruggia walked out with it under his smock. It was missing for two years – and came back more famous than ever.'}
+]}
+];
+
+const KEY='artquiz.v1';
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const ymd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const gap=(a,b)=>Math.round((ymd(b)-ymd(a))/864e5);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+
+let S, canSave=true, Q={};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canSave=false}};
+const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');localStorage.setItem(KEY+'.t','1');return s}catch(e){canSave=false;return null}};
+
+const open=n=>!canSave||location.hash==='#preview'||gap(S.start,today())>=n;
+const done=n=>S.res[n]&&S.res[n].length===DAYS[n].qs.length;
+const score=n=>(S.res[n]||[]).filter(Boolean).length;
+
+function days(){
+  $('days').innerHTML=DAYS.map((d,i)=>{
+    const o=open(i),st=done(i)?score(i)+'/'+d.qs.length:o?d.lvl:'Opens '+opensOn(i);
+    return `<button class="day" id="day${i}" data-d="${i}" ${o?'':'disabled'} aria-current="${S.day===i}">Day ${i+1}<small>${esc(st)}</small></button>`}).join('');
+}
+function opensOn(i){const d=ymd(S.start);d.setDate(d.getDate()+i);const g=gap(today(),d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()));return g===1?'tomorrow':d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}
+
+const art=q=>[q.img,...(q.hang||[]),...(q.items||[]).map(x=>Array.isArray(x)&&x[1]),...(q.pairs||[]).map(x=>x[2])].filter(x=>x&&P[x]);
+function hung(){const s=new Set(S.seen.filter(x=>P[x]));S.res.forEach((r,d)=>(r||[]).forEach((_,i)=>{const q=DAYS[d]&&DAYS[d].qs[i];if(q)art(q).forEach(x=>s.add(x))}));return s}
+function wall(){
+  const h=hung(),all=Object.keys(P),left=all.length-h.size;
+  $('wall').innerHTML=[...h].map(id=>`<figure><div class="frame"><img src="${src(id)}" alt="${esc(P[id][0])}" loading="lazy"></div><figcaption>${esc(P[id][0])}<span>${esc(P[id][1])}, ${esc(P[id][2])}</span></figcaption></figure>`).join('')
+   +(left?`<div class="empty">${left} more painting${left>1?'s':''} still to discover</div>`:'');
+}
+
+const palette=`<svg viewBox="0 0 520 380" role="img" aria-label="A painter's palette and brush">
+<ellipse cx="260" cy="350" rx="190" ry="16" fill="#0004"/>
+<path d="M110 200c0-95 85-160 190-160s170 55 170 125c0 50-40 70-80 62-35-7-55 10-45 40 12 38-20 70-75 70-100 0-160-55-160-137z" fill="#c8955a"/>
+<ellipse cx="205" cy="230" rx="26" ry="20" fill="var(--wall)"/>
+<circle cx="190" cy="120" r="26" fill="#d62828"/><circle cx="262" cy="92" r="24" fill="#f4c20d"/><circle cx="335" cy="100" r="25" fill="#1d4fb8"/>
+<circle cx="392" cy="145" r="20" fill="#f5f0e6"/><circle cx="160" cy="175" r="18" fill="#2a7a4a"/><circle cx="312" cy="170" r="15" fill="#e07a1f"/>
+<path d="M300 300l170-210" stroke="#5a3a1c" stroke-width="12" stroke-linecap="round"/><path d="M462 100l22-28" stroke="#b9b9c0" stroke-width="14"/><path d="M478 78l14-22c4-8 14-4 10 4l-12 24z" fill="#1d4fb8"/>
+</svg>`;
+
+function stage(q,zoomed){
+  if(!q||!q.img){$('stage').innerHTML=palette;return}
+  const z=zoomed&&q.zoom;
+  $('stage').innerHTML=`<div class="frame"><div class="mat"><div class="view"><img id="art" src="${src(q.img)}" alt="${Q.done?esc(P[q.img][0]):'The painting for this question'}" style="--ox:${q.zoom?q.zoom[0]:50}%;--oy:${q.zoom?q.zoom[1]:50}%;transform:scale(${z?q.zoom[2]:1})">${z?'<span class="lens">Detail</span>':''}</div></div><div class="light"></div></div>`;
+}
+
+function reveal(q){const a=$("art");if(!a)return stage(q,false);a.style.transform="scale(1)";if(Q.done)a.alt=P[q.img][0];document.querySelector(".lens")?.remove()}
+function dots(n){const r=S.res[n]||[];return DAYS[n].qs.map((_,i)=>`<i class="${i<r.length?(r[i]?'ok':'no'):''}${i===Q.i?' now':''}"></i>`).join('')}
+
+function ask(){
+  const d=S.day,q=DAYS[d].qs[Q.i];Q.done=false;Q.zoomed=!!q.zoom;Q.pick=[];Q.sel=null;
+  stage(q,Q.zoomed);
+  let body='';
+  if(q.t==='mc'||q.t==='tf'){
+    const o=q.t==='tf'?['True','False'].map((l,i)=>({l,i})):shuffle(q.o.map((l,i)=>({l,i})));
+    body=`<div class="opts ${q.t==='tf'?'tf':''}">${o.map(x=>`<button class="opt" id="o${x.i}" data-o="${x.i}">${esc(x.l)}</button>`).join('')}</div>`
+      +(q.zoom?`<div class="row"><button class="ghost" id="zoom">Zoom out for a hint</button></div>`:'');
+  }else if(q.t==='slider'){
+    const mid=Math.round((q.min+q.max)/2/10)*10;
+    body=`<div class="yr" id="yr">${mid}</div><input type="range" id="year" min="${q.min}" max="${q.max}" value="${mid}" aria-label="Year"><div class="scale"><span>${q.min}</span><span>${q.max}</span></div><div class="row"><button class="go" id="check">Lock it in</button><span style="color:var(--mut);font-size:14px">Within ${q.tol} years counts.</span></div>`;
+  }else if(q.t==='order'){
+    Q.items=shuffle(q.items.map((x,i)=>({i,l:Array.isArray(x)?x[0]:x,img:Array.isArray(x)?x[1]:null})));
+    body=`<p style="margin:-6px 0 12px;color:var(--mut)">Tap them in order. Tap again to undo.</p><div class="tiles" id="tiles"></div><div class="row"><button class="go" id="check" disabled>Check order</button></div>`;
+  }else if(q.t==='match'){
+    Q.L=q.pairs.map((p,i)=>({i,l:p[0],img:p[2]}));Q.R=shuffle(q.pairs.map((p,i)=>({i,l:p[1]})));Q.m={};
+    body=`<p style="margin:-6px 0 12px;color:var(--mut)">Tap one on the left, then its partner on the right.</p><div class="match" id="match"></div><div class="row"><button class="go" id="check" disabled>Check pairs</button></div>`;
+  }
+  $('panel').innerHTML=`<div class="meta"><span>Day ${d+1} · ${esc(DAYS[d].n)} · ${Q.i+1} of ${DAYS[d].qs.length}</span><span class="dots">${dots(d)}</span></div><h2>${esc(q.q)}</h2>${body}<div id="fb"></div>`;
+  if(q.t==='order')tiles();
+  if(q.t==='match')pairs();
+}
+
+function tiles(){
+  const q=DAYS[S.day].qs[Q.i];
+  $('tiles').innerHTML=Q.items.map(x=>{const k=Q.pick.indexOf(x.i);const cls=Q.done?(k===x.i?' ok':' no'):'';
+    return `<button class="tile${cls}" data-t="${x.i}" ${Q.done?'disabled':''}>${x.img?`<img src="${src(x.img)}" alt="">`:''}${esc(x.l)}${k>-1?`<b>${k+1}</b>`:''}</button>`}).join('');
+  if(!Q.done)$('check').disabled=Q.pick.length<q.items.length;
+}
+function pairs(){
+  const q=DAYS[S.day].qs[Q.i];const c={};Object.entries(Q.m).forEach(([l,r],k)=>{c['l'+l]=k;c['r'+r]=k});
+  const cell=(x,s)=>{let cls='opt';if(Q.done){cls+=s==='l'?(Q.m[x.i]==x.i?' ok':' no'):''}else if(c[s+x.i]!==undefined)cls+=' p'+c[s+x.i];else if(s==='l'&&Q.sel===x.i)cls+=' sel';
+    return `<button class="${cls}" data-${s}="${x.i}" ${Q.done?'disabled':''}>${x.img?`<img src="${src(x.img)}" alt="">`:''}${esc(x.l)}${Q.done&&s==='l'&&Q.m[x.i]!=x.i?`<br><small style="color:var(--mut)">→ ${esc(q.pairs[x.i][1])}</small>`:''}</button>`};
+  $('match').innerHTML=Q.L.map((x,k)=>cell(x,'l')+cell(Q.R[k],'r')).join('');
+  if(!Q.done)$('check').disabled=Object.keys(Q.m).length<q.pairs.length;
+}
+
+function answer(ok,note){
+  const d=S.day,q=DAYS[d].qs[Q.i];Q.done=true;
+  (S.res[d]=S.res[d]||[])[Q.i]=ok;art(q).forEach(x=>S.seen.includes(x)||S.seen.push(x));save();
+  if(q.img)reveal(q);
+  const last=Q.i===DAYS[d].qs.length-1;
+  const lab=q.img?`<div class="label"><b>${esc(P[q.img][0])}</b><span>${esc(P[q.img][1])} · ${esc(P[q.img][2])} · ${esc(P[q.img][3])}</span></div>`:'';
+  $('fb').innerHTML=`<div class="fb"><div class="v ${ok?'ok':'no'}">${ok?pick(['Brilliant!','Spot on.','Gallery-worthy.','Exactly right.']):'Not quite.'}${note?' '+esc(note):''}</div>${lab}<p>${esc(q.f)}</p><div class="row"><button class="go" id="next">${last?'See my score':'Next question'}</button></div></div>`;
+  document.querySelector('.dots').innerHTML=dots(d);
+  $('next').focus({preventScroll:true});
+  days();wall();
+}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+function finish(){
+  const d=S.day,n=DAYS[d].qs.length,s=score(d),next=DAYS[d+1];
+  const msg=s===n?'A perfect score. Frame this result.':s>=n-2?'Lovely work – a proper art lover.':s>=n/2?'Nicely done. The gallery is filling up.':'A tricky one! Every painting you met is now in your gallery.';
+  stage(null);
+  const imgs=DAYS[d].qs.filter(q=>q.img).map(q=>q.img);
+  if(imgs.length)$('stage').innerHTML=`<div class="frame"><div class="mat"><div class="view"><img src="${src(imgs[imgs.length-1])}" alt="${esc(P[imgs[imgs.length-1]][0])}"></div></div><div class="light"></div></div>`;
+  let nx='';
+  if(next)nx=open(d+1)?`<button class="go" id="goday" data-d="${d+1}">Start day ${d+2}</button>`:`<p>Day ${d+2} – <b>${esc(next.n)}</b> (${esc(next.lvl.toLowerCase())}) – opens ${esc(opensOn(d+1))}.</p>`;
+  else nx='<p>That was the final day. You made it through all seven galleries!</p>';
+  $('panel').innerHTML=`<div class="meta"><span>Day ${d+1} · ${esc(DAYS[d].n)}</span><span class="dots">${dots(d)}</span></div><div class="big">${s}/${n}</div><h2 style="margin:8px 0 10px">${esc(msg)}</h2>${nx}<div class="row"><button class="ghost" id="again">Replay day ${d+1}</button></div>`;
+}
+
+function go(d){
+  S.day=d;save();days();
+  const r=S.res[d]||[];Q={i:r.length};
+  if(done(d))finish();else ask();
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const q=S.day!=null&&DAYS[S.day].qs[Q.i];
+  if(b.dataset.d!==undefined){go(+b.dataset.d);$('panel').scrollIntoView({block:'nearest'});return}
+  if(b.id==='next'){Q.i++;Q.i>=DAYS[S.day].qs.length?finish():ask();if(innerWidth<860)$('stage').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(b.id==='again'){S.res[S.day]=[];save();days();Q={i:0};ask();return}
+  if(Q.done||!q)return;
+  if(b.id==='zoom'){reveal(q);b.remove();return}
+  if(b.dataset.o!==undefined){
+    const ok=+b.dataset.o===q.a;
+    document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.o===q.a)x.classList.add('ok')});
+    if(!ok)b.classList.add('no');$('zoom')?.remove();
+    answer(ok);return}
+  if(b.dataset.t!==undefined){const t=+b.dataset.t,k=Q.pick.indexOf(t);k>-1?Q.pick.splice(k):Q.pick.push(t);tiles();return}
+  if(b.dataset.l!==undefined){const l=+b.dataset.l;if(Q.m[l]!==undefined)delete Q.m[l];Q.sel=l;pairs();return}
+  if(b.dataset.r!==undefined&&Q.sel!=null){const r=+b.dataset.r;for(const k in Q.m)if(Q.m[k]===r)delete Q.m[k];Q.m[Q.sel]=r;Q.sel=null;pairs();return}
+  if(b.id==='check'){
+    if(q.t==='slider'){const y=+$('year').value,off=Math.abs(y-q.a),ok=off<=q.tol;$('year').disabled=true;b.remove();answer(ok,`It was ${q.a}${off?` – you were ${off} year${off>1?'s':''} ${y<q.a?'early':'late'}`:' – exactly'}.`);return}
+    if(q.t==='order'){const ok=Q.pick.every((t,k)=>t===k);Q.done=true;tiles();b.remove();answer(ok,ok?'':'Correct order: '+q.items.map(x=>Array.isArray(x)?x[0]:x).join(' → ')+'.');return}
+    if(q.t==='match'){const ok=Q.L.every(x=>Q.m[x.i]===x.i);Q.done=true;pairs();b.remove();answer(ok);return}
+  }
+});
+document.addEventListener('input',e=>{if(e.target.id==='year')$('yr').textContent=e.target.value});
+addEventListener('hashchange',()=>{days()});
+
+function start(saved){
+  S=(saved&&saved.start)?saved:(load()||{});
+  if(!S.start)S={start:today(),res:[],day:0};
+  if(!Array.isArray(S.res))S.res=[];
+  if(!Array.isArray(S.seen))S.seen=[];
+  let d=S.day??0;
+  if(!open(d))d=0;
+  if(done(d)){for(let i=0;i<DAYS.length;i++)if(open(i)&&!done(i)){d=i;break}}
+  save();wall();go(d);
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
